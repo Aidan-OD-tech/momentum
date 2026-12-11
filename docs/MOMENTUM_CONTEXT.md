@@ -1,5 +1,11 @@
 # Momentum: project context
 
+> **What has changed since this was written (2026-11-17).** This is the original context, kept as written. Where it differs from these points, the points win:
+> - **Several assignments (M7).** Aidan's own product decision (2026-11-18), against Ryan's advice to defer multiple-assignment management: a prioritized home list and a weekly upload of up to 8 briefs. Calendars, dashboards and time analytics stay out. See [product.md](product.md) and [decisions.md](decisions.md), M7.
+> - **The repository, GitHub workflow, Vercel deploy and OpenAI key are set up.** M1–M7 are merged and live at https://momentum-five-xi.vercel.app. Current state: [status.md](status.md).
+> - **Not done yet:** participant sessions, the VoiceOver pass and the real-model weekly check (M8 in status.md).
+> - **Case study:** not part of what Aidan turns in, and kept out of the repo (Aidan, 2026-12-11).
+
 ## Purpose and current state
 
 Momentum helps students turn a dense assignment brief into manageable steps, begin working, and return after a pause without reconstructing their context. The intended audience includes students who experience overwhelm, procrastination, or difficulty getting started.
@@ -32,7 +38,7 @@ The main recommendations were:
 - Preserve access to the original brief and provide a useful final requirements check.
 - Generate structured plan data once, then render and navigate it without repeatedly calling the model.
 - Use browser storage for the initial version.
-- Defer calendars, time analytics, and multiple-assignment management.
+- Defer calendars, time analytics, and multiple-assignment management. (Aidan built multiple-assignment management anyway in M7.)
 - Prioritize a polished core experience and a clear explanation of the design decisions.
 
 Professor feedback supports the direction but does not establish that the product has been validated with users.
@@ -44,7 +50,7 @@ Paste assignment brief → build plan → review and edit → work on a step →
 The student does the assignment itself in their own tools. Momentum stores planning information; it does not collect, inspect, verify, or submit their work.
 
 Include:
-- One active assignment.
+- One active assignment (superseded by M7: several assignments, one open at a time).
 - Pasted-text brief entry and optional deadline.
 - Summary, requirements, editable steps, approximate estimates, and “Done when” criteria.
 - Access to the full plan and original brief.

@@ -1,6 +1,6 @@
 # Status
 
-Current state of the build (2026-11-19). The reasons behind each choice are in [decisions.md](decisions.md); the full milestone-by-milestone record is in git history.
+Current state of the build (last updated 2026-12-11; no code has changed since M7 on 2026-11-19). The reasons behind each choice are in [decisions.md](decisions.md); the full milestone-by-milestone record is in git history.
 
 ## Milestones
 
@@ -13,7 +13,7 @@ Current state of the build (2026-11-19). The reasons behind each choice are in [
 | M5 | Evaluation readiness: sample-brief flag, one tracked event, heuristic and accessibility review, session guide | merged (PR #5) |
 | M6 | Fixes from the evaluation | merged (PR #6) |
 | M7 | Several assignments: prioritized home list and a week's briefs at once | merged (PRs #7–#10) |
-| **M8** | **Participant sessions, VoiceOver, case study, and the M8 candidates in decisions.md** | **next** |
+| **M8** | **Evaluation and fixes: see "Open work (M8)" below** | **next, not started** |
 
 ## What's built
 
@@ -43,6 +43,17 @@ At the end of M7 (2026-11-19, Node 24.21.0):
 - **A full week on the real model:** three real briefs on production, to be recorded in `evidence/test-results/m7-real-model.md` from Aidan's notes only. Every M7 browser check used a stubbed `/api/plan`.
 - A manual keyboard pass by a person, Safari and Firefox, and real `prefers-reduced-motion`.
 - The M7 Figma frames against the build.
+
+## Open work (M8)
+
+Nothing here has started. Results go in `evidence/` only from what actually happened.
+
+1. **Participant sessions** with at least 2 people, using [evidence/session-guide.md](evidence/session-guide.md). Aidan checks or replaces the three Task 4 briefs (drafted by Claude Code) first.
+2. **VoiceOver pass**, including the "Progress saved" announcement ([evidence/accessibility.md](evidence/accessibility.md)).
+3. **Real-model check:** three real briefs as one weekly upload on production. Deferred by Aidan; notes go to `evidence/test-results/m7-real-model.md`.
+4. **Fixes the sessions and VoiceOver show.** Deferred candidates are in [decisions.md](decisions.md): "M8 candidates (deferred from the M7c risk review)" (risks 4, 6, 10, 12) and "M8 candidates from the M7 compose and responsive review" (C5, C6, C7, R3). Fix only what evidence supports, smallest first.
+
+**Open for Aidan:** whether the course submission is "Continue Project 1" or "Build Something New", and the current final due date.
 
 ## Known limitations
 

@@ -18,7 +18,7 @@ From M4 the app needs one secret, `OPENAI_API_KEY`, used only by the server rout
 
 ## Steps for Aidan (M5)
 
-1. **Sample-brief flag.** Leave `NEXT_PUBLIC_SHOW_SAMPLE_BRIEF` **unset** in Vercel for Production and Preview during the sessions: "Use a sample brief" is then hidden. For the case-study demo, add it with the value `true` and redeploy. The value is built into the page, so a change needs a new deployment. It isn't a secret.
+1. **Sample-brief flag.** Leave `NEXT_PUBLIC_SHOW_SAMPLE_BRIEF` **unset** in Vercel for Production and Preview during the sessions: "Use a sample brief" is then hidden. For a demo, add it with the value `true` and redeploy. The value is built into the page, so a change needs a new deployment. It isn't a secret.
 2. **Analytics.** Nothing to enable. The project is on Hobby, where Web Analytics custom events aren't included, so the event goes to Momentum's own `POST /api/event` and shows in **Logs** (filter Environment: production, search `event=first_step_started`). Hobby keeps logs for **1 hour**: see [evidence/measurement.md](evidence/measurement.md).
 3. **After pushing `feat/m5-evaluation`:** on the preview, confirm the button is hidden, build one plan, press Start step 1, and check that one `[api/event] event=first_step_started … env=preview` line appears in Logs (Environment: preview). Then reload and reopen step 1: no second line.
 
@@ -26,9 +26,5 @@ From M4 the app needs one secret, `OPENAI_API_KEY`, used only by the server rout
 
 - `curl -s -o /dev/null -w "%{http_code}" -X POST <url>/api/plan` with no body: **400**.
 - The same with a 13,000-character brief: **413** with `{"reason":"tooLong"}`.
-- In a browser: the sample brief builds a plan; a recipe shows Error 02; six quick submits show Error 03 on the sixth.
+- In a browser: the sample brief builds a plan; a recipe shows Error 02; 13 quick builds from one network in 10 minutes show Error 03 on the 13th (the limit was 5 before M7c).
 - Record the URL and results in [status.md](status.md).
-
-## Earlier: M3 preview
-
-M3 needed no environment variables. Its preview steps and smoke test are recorded in [status.md](status.md), section M3.
