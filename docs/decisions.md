@@ -447,13 +447,13 @@ From [reviews/2026-11-19-compose-responsive-m7.md](reviews/2026-11-19-compose-re
 - **C7.** Brief cards use 8-row text areas, so 8 briefs make a very long page. Possible change: 5 rows in cards, or watch in sessions.
 - **R3.** At 375 px, meta lines break inside a date ("Mon, Nov 16, / 5:00 PM"). Possible change: keep the date on one line. Phones aren't a target.
 
-## M7 summary for the case study (2026-11-19)
+## M7 summary (2026-11-19)
 
 - **What changed.** Momentum went from one assignment at a time to several:
   - a home list ordered soonest deadline first, with an approximate time left for each (M7a, M7b);
   - a weekly upload of up to 8 briefs, built into plans one at a time (M7c);
   - review, compose, responsive and accessibility passes on those screens, and a session task for them (M7d).
-- **Why.** Aidan's product decision (2026-11-18): "it's Sunday and you want to upload all your assignments for the week". It wasn't participant feedback; no sessions had run. It reverses the professor's advice to defer multiple-assignment management, and the case study should say so.
+- **Why.** Aidan's product decision (2026-11-18): "it's Sunday and you want to upload all your assignments for the week". It wasn't participant feedback; no sessions had run. It reverses the professor's advice to defer multiple-assignment management, and any write-up should say so.
 - **Trade-offs:**
   - **Deadline first, not a "start-by" score.** It's easy to explain in one sentence. A slack score would rest on the model's estimates, which run long (H-04). Time left only breaks ties.
   - **Time left is approximate.** It is the sum of the estimates of steps not done; a step in progress counts in full, because Momentum doesn't track partial work. It is labelled "About …" and never counts down.
