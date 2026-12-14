@@ -464,3 +464,7 @@ From [reviews/2026-11-19-compose-responsive-m7.md](reviews/2026-11-19-compose-re
   - Two tabs: each tab keeps its own open assignment, but after a reload the last tab to write decides which one opens. A queue skips a brief another tab already built, but two queues started at the same moment can still build one brief twice.
   - The model's estimates run long (H-04), so "About … of steps left" can overstate the work.
   - Not yet checked with participants or VoiceOver.
+
+## After M7
+
+- **Participant sessions and the VoiceOver pass are dropped for now.** (Aidan, 2026-12-14) Neither has run, so the product is still untested with participants and screen readers. The session guide and the VoiceOver script stay in `evidence/` in case they come back. The real-model weekly check stays open.

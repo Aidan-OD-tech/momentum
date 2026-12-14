@@ -48,10 +48,10 @@ At the end of M7 (2026-11-19, Node 24.21.0):
 
 Nothing here has started. Results go in `evidence/` only from what actually happened.
 
-1. **Participant sessions** with at least 2 people, using [evidence/session-guide.md](evidence/session-guide.md). Aidan checks or replaces the three Task 4 briefs (drafted by Claude Code) first.
-2. **VoiceOver pass**, including the "Progress saved" announcement ([evidence/accessibility.md](evidence/accessibility.md)).
-3. **Real-model check:** three real briefs as one weekly upload on production. Deferred by Aidan; notes go to `evidence/test-results/m7-real-model.md`.
-4. **Fixes the sessions and VoiceOver show.** Deferred candidates are in [decisions.md](decisions.md): "M8 candidates (deferred from the M7c risk review)" (risks 4, 6, 10, 12) and "M8 candidates from the M7 compose and responsive review" (C5, C6, C7, R3). Fix only what evidence supports, smallest first.
+1. **Real-model check:** three real briefs as one weekly upload on production. Deferred by Aidan; notes go to `evidence/test-results/m7-real-model.md`.
+2. **Deferred fixes**, in [decisions.md](decisions.md): "M8 candidates (deferred from the M7c risk review)" (risks 4, 6, 10, 12) and "M8 candidates from the M7 compose and responsive review" (C5, C6, C7, R3). Fix only what evidence supports, smallest first.
+
+**Dropped for now (Aidan, 2026-12-14):** participant sessions with 2 or more people and the VoiceOver pass. Neither has been done, so no claim may rest on them. The [session guide](evidence/session-guide.md) and the VoiceOver items in [evidence/accessibility.md](evidence/accessibility.md) stay ready if they come back.
 
 **Open for Aidan:** whether the course submission is "Continue Project 1" or "Build Something New", and the current final due date.
 
