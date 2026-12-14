@@ -3,7 +3,7 @@
 > **What has changed since this was written (2026-11-17).** This is the original context, kept as written. Where it differs from these points, the points win:
 > - **Several assignments (M7).** Aidan's own product decision (2026-11-18), against Ryan's advice to defer multiple-assignment management: a prioritized home list and a weekly upload of up to 8 briefs. Calendars, dashboards and time analytics stay out. See [product.md](product.md) and [decisions.md](decisions.md), M7.
 > - **The repository, GitHub workflow, Vercel deploy and OpenAI key are set up.** M1–M7 are merged and live at https://momentum-five-xi.vercel.app. Current state: [status.md](status.md).
-> - **Not done yet:** participant sessions, the VoiceOver pass and the real-model weekly check (M8 in status.md).
+> - **Not done:** the real-model weekly check (M8 in status.md). Participant sessions and the VoiceOver pass were dropped for now (Aidan, 2026-12-14) and have not been run.
 > - **Case study:** not part of what Aidan turns in, and kept out of the repo (Aidan, 2026-12-11).
 
 ## Purpose and current state
