@@ -2,7 +2,7 @@
 
 What Momentum does, feature by feature. [docs/product.md](docs/product.md) is the source of truth for scope: if this file and it disagree, product.md wins and this file gets fixed. What has been checked, and how, is in [docs/status.md](docs/status.md).
 
-**Status values used here.** `built`: in code (M1–M4 merged to `main`; M5 on `feat/m5-evaluation`). What is verified, and how, is in docs/status.md. `planned`: in the MVP, not in code yet. (This replaces /craft's "shipped", which means "in production".)
+**Status values used here.** `built`: in code (M1–M7 merged to `main` and live in production). What is verified, and how, is in docs/status.md. `planned`: in the MVP, not in code yet. (This replaces /craft's "shipped", which means "in production".)
 
 ## Summary
 Momentum helps a student turn a dense assignment brief into manageable steps, start working, and return after a pause without rebuilding their context. Since M7 it keeps several assignments, one open at a time, and saves them in the student's browser. The student does the work in their own tools; Momentum never sees, checks or submits it. There are three areas: planning (brief to plan), working through steps, and finishing with a final requirements check. Saving honestly in the browser runs underneath all three.
@@ -42,7 +42,7 @@ Marketing rows are written for the portfolio case study; Momentum has no product
 | Field | Value |
 |-------|-------|
 | Scale | major |
-| Status | built (M4: live model); live output checks pending, see docs/status.md |
+| Status | built (M4: live model); live output checked in M4 (docs/evidence/generation-checks.md); the M7 three-brief check on production is pending, see docs/status.md |
 | One-liner | Turns the brief into a summary, requirements and steps. |
 | Short | One server-side model request returns structured plan data, which is validated before use. After that, navigating and editing never call the model again. |
 | Marketing | Momentum reads your brief and suggests steps, each with what “done” looks like. |
