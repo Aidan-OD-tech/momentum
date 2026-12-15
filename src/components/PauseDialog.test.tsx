@@ -2,10 +2,10 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { PauseDialog } from "@/components/PauseDialog";
 
-function setup(initialText = "") {
+function setup(initialText = "", savedNote = "") {
   const onDraftChange = vi.fn();
   const onFinish = vi.fn();
-  render(<PauseDialog stepNumber={3} initialText={initialText} onDraftChange={onDraftChange} onFinish={onFinish} />);
+  render(<PauseDialog stepNumber={3} initialText={initialText} savedNote={savedNote} onDraftChange={onDraftChange} onFinish={onFinish} />);
   fireEvent.click(screen.getByRole("button", { name: "Pause for later" }));
   return { onDraftChange, onFinish };
 }
@@ -36,5 +36,22 @@ describe("PauseDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish for now" }));
     expect(onFinish).toHaveBeenCalledWith("");
     expect(onDraftChange).not.toHaveBeenCalled();
+  });
+
+  it("clearing a saved note says it will be removed, and Put it back restores it (H-11)", () => {
+    setup("Saved note", "Saved note");
+    const warning = "Finish for now will remove your saved note.";
+    expect(screen.queryByText(warning)).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Note/), { target: { value: "  " } });
+    expect(screen.getByText(warning)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Put it back" }));
+    expect(screen.getByLabelText(/Note/)).toHaveValue("Saved note");
+    expect(screen.getByLabelText(/Note/)).toHaveFocus();
+    expect(screen.queryByText(warning)).not.toBeInTheDocument();
+  });
+
+  it("an empty field with no saved note shows no warning", () => {
+    setup();
+    expect(screen.queryByText(/remove your saved note/)).not.toBeInTheDocument();
   });
 });

@@ -1,6 +1,6 @@
 # Status
 
-Current state of the build (last updated 2026-12-11; no code has changed since M7 on 2026-11-19). The reasons behind each choice are in [decisions.md](decisions.md); the full milestone-by-milestone record is in git history.
+Current state of the build (last updated 2026-12-15). The course is over; Momentum is now Aidan's own project, with no deadlines. The reasons behind each choice are in [decisions.md](decisions.md); the full milestone-by-milestone record is in git history.
 
 ## Milestones
 
@@ -44,6 +44,10 @@ At the end of M7 (2026-11-19, Node 24.21.0):
 - A manual keyboard pass by a person, Safari and Firefox, and real `prefers-reduced-motion`.
 - The M7 Figma frames against the build.
 
+## After M7
+
+- **Quick fixes (2026-12-15, on a branch, not merged yet):** H-10, H-11, H-12 and H-14 from the heuristic evaluation ([decisions.md](decisions.md), "Quick fixes"). Verified: `npm test` 374 passed; lint, `tsc` and build clean; one scripted Chromium pass at 1280×800 on a production build with a stubbed `/api/plan`. Not checked: axe, 600 px, Safari, Firefox, a screen reader.
+
 ## Open work (M8)
 
 Nothing here has started. Results go in `evidence/` only from what actually happened.
@@ -52,8 +56,6 @@ Nothing here has started. Results go in `evidence/` only from what actually happ
 2. **Deferred fixes**, in [decisions.md](decisions.md): "M8 candidates (deferred from the M7c risk review)" (risks 4, 6, 10, 12) and "M8 candidates from the M7 compose and responsive review" (C5, C6, C7, R3). Fix only what evidence supports, smallest first.
 
 **Dropped for now (Aidan, 2026-12-14):** participant sessions with 2 or more people and the VoiceOver pass. Neither has been done, so no claim may rest on them. The [session guide](evidence/session-guide.md) and the VoiceOver items in [evidence/accessibility.md](evidence/accessibility.md) stay ready if they come back.
-
-**Open for Aidan:** whether the course submission is "Continue Project 1" or "Build Something New", and the current final due date.
 
 ## Known limitations
 

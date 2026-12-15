@@ -48,6 +48,8 @@ describe("plan review", () => {
 
     expect(start()).toHaveAttribute("aria-disabled", "true");
     expect(start()).toHaveAccessibleDescription("Finish editing to start.");
+    // The reason is on screen, not only for screen readers (H-14).
+    expect(screen.getByText("Finish editing to start.")).not.toHaveClass("sr-only");
     fireEvent.click(start());
     expect(router.push).not.toHaveBeenCalled();
 
@@ -63,6 +65,22 @@ describe("plan review", () => {
     expect(screen.getByText("6 steps · about 3 h 25 min in total. Times are approximate.")).toBeInTheDocument();
     expect(button("Edit step 3")).toHaveFocus();
     expect(start()).not.toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("Escape in an edit card does what Cancel does (H-12)", () => {
+    renderReview();
+    const before = stored().steps;
+    fireEvent.click(button("Edit step 2"));
+    fireEvent.change(screen.getByLabelText("Step title"), { target: { value: "Changed" } });
+    fireEvent.keyDown(screen.getByLabelText("Step title"), { key: "Escape" });
+    expect(screen.queryByText("Editing step 2")).not.toBeInTheDocument();
+    expect(stored().steps).toEqual(before);
+    expect(button("Edit step 2")).toHaveFocus();
+
+    fireEvent.click(button("Edit requirements"));
+    fireEvent.keyDown(screen.getByLabelText("Requirement 1"), { key: "Escape" });
+    expect(screen.queryByRole("heading", { name: "Edit requirements" })).not.toBeInTheDocument();
+    expect(button("Edit requirements")).toHaveFocus();
   });
 
   it("Cancel discards the changes and returns focus to the row", () => {

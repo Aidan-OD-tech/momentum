@@ -10,6 +10,8 @@ type PauseDialogProps = {
   stepNumber: number;
   // What the text area starts with: the unsaved draft if there is one, otherwise the saved note.
   initialText: string;
+  // The note already saved on this step ("" if none). Finishing with an empty field removes it.
+  savedNote: string;
   // Called about 300 ms after typing stops, and again on close if typing hasn't been saved yet.
   onDraftChange: (text: string) => void;
   onFinish: (text: string) => void;
@@ -40,7 +42,7 @@ export function PauseDialog(props: PauseDialogProps) {
 }
 
 // Mounted only while the dialog is open, so it starts from initialText every time.
-function PauseForm({ stepNumber, initialText, onDraftChange, onFinish }: PauseDialogProps) {
+function PauseForm({ stepNumber, initialText, savedNote, onDraftChange, onFinish }: PauseDialogProps) {
   const [text, setText] = useState(initialText);
   const pending = useRef<{ timer: ReturnType<typeof setTimeout>; text: string } | null>(null);
   // The latest onDraftChange, for the timer and the close-time flush below.
@@ -77,6 +79,8 @@ function PauseForm({ stepNumber, initialText, onDraftChange, onFinish }: PauseDi
     onFinish(text);
   }
 
+  const removesSavedNote = savedNote !== "" && text.trim() === "";
+
   return (
     <form
       className="flex flex-col gap-6"
@@ -109,8 +113,27 @@ function PauseForm({ stepNumber, initialText, onDraftChange, onFinish }: PauseDi
           value={text}
           onChange={(event) => handleChange(event.target.value)}
           placeholder="For example: thesis drafted, still need the third outline point"
+          aria-describedby="pause-note-warning"
           className="w-full resize-y rounded-sm border border-border-input bg-surface-page px-3 py-2 text-body-l text-text-primary placeholder:text-text-tertiary focus:border-border-strong focus-visible:shadow-none"
         />
+        {/* Says so before a saved note is removed, and gives it back in one click (H-11). */}
+        <div id="pause-note-warning" role="status">
+          {removesSavedNote && (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-caption text-text-secondary">Finish for now will remove your saved note.</p>
+              <Button
+                variant="tertiary"
+                onClick={() => {
+                  handleChange(savedNote);
+                  // This button is about to go, so focus returns to the note field.
+                  document.getElementById("pause-note")?.focus();
+                }}
+              >
+                Put it back
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-wrap justify-end gap-3">

@@ -75,6 +75,31 @@ describe("completeStep and undo", () => {
   });
 });
 
+describe("reopenStep (H-10)", () => {
+  const twoDone = () => run(makeData(), { type: "openStep", n: 1 }, { type: "finishForNow", n: 1, noteText: "My note", at: AT }, { type: "completeStep", n: 1 }, { type: "openStep", n: 2 }, { type: "completeStep", n: 2 }, { type: "openStep", n: 3 });
+
+  it("puts a done step back in progress, keeps its note and leaves the other steps alone", () => {
+    const data = reducer(twoDone(), { type: "reopenStep", n: 1 });
+    expect(step(data, 1)).toMatchObject({ status: "inProgress", note: "My note" });
+    expect(step(data, 2).status).toBe("done");
+    expect(step(data, 3).status).toBe("inProgress");
+  });
+
+  it("drops the Undo for that step only", () => {
+    const data = run(makeData(), { type: "openStep", n: 1 }, { type: "completeStep", n: 1 });
+    expect(active(reducer(data, { type: "reopenStep", n: 1 })).lastUndo).toBeNull();
+  });
+
+  it("does nothing for a step that isn't done, or after the final review", () => {
+    const data = twoDone();
+    expect(reducer(data, { type: "reopenStep", n: 3 })).toBe(data);
+    let finished = makeData(2);
+    for (const n of [1, 2]) finished = run(finished, { type: "openStep", n }, { type: "completeStep", n });
+    finished = reducer(finished, { type: "finishReview", at: AT });
+    expect(reducer(finished, { type: "reopenStep", n: 1 })).toBe(finished);
+  });
+});
+
 describe("finishForNow and the pause draft", () => {
   const withNote = () =>
     run(makeData(), { type: "openStep", n: 3 }, { type: "finishForNow", n: 3, noteText: "Old note", at: AT });

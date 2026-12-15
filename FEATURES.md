@@ -94,7 +94,7 @@ Marketing rows are written for the portfolio case study; Momentum has no product
 | One-liner | Mark a step done, see what’s next, undo if needed. |
 | Short | Mark complete leads to a "Step N done." screen with progress, the next step and an Undo. Undo restores the step's previous state, including its note. |
 | Marketing | Finish a step and see what’s next. Undo if you clicked too soon. |
-| Technical | Route `/step/n/done`. `lastUndo` stores the previous step fields; one level of undo. Undo is described by the visible line "Step N is marked done." (M6). Progress counts come from the plan. |
+| Technical | Route `/step/n/done`. `lastUndo` stores the previous step fields; one level of undo. Undo is described by the visible line "Step N is marked done." (M6). Progress counts come from the plan. Since 2026-12-15 a done step opened from the rail also has "Mark as not done" (`reopenStep`), which works after another step was started. |
 
 ### Optional timer
 

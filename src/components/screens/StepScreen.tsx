@@ -55,6 +55,7 @@ export function StepScreen({ n }: { n: number }) {
           onNoteHiddenChange={(hidden) => act({ type: "setNoteHidden", n, hidden })}
           backToStep={backToStep}
           onBack={() => router.push(backToStep ? `/step/${backToStep}` : "/")}
+          onReopen={assignment.status === "active" ? () => act({ type: "reopenStep", n }) : undefined}
         />
       </div>
     </>
