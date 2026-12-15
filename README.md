@@ -29,7 +29,7 @@ With several assignments, the home page is a list ordered by soonest deadline, s
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS 4, with shadcn/ui and Radix primitives restyled to Momentum's own design tokens
 - Zod for validating the plan the model returns
-- Vitest and Testing Library (367 tests); Playwright and axe-core for browser and accessibility checks
+- Vitest and Testing Library (378 tests); Playwright and axe-core for browser and accessibility checks
 - Hosted on Vercel
 - Progress is stored only in the browser's local storage. There are no accounts and no database.
 
