@@ -45,6 +45,9 @@ export type Assignment = {
   brief: string;
   // Local date and time like "2026-12-04T17:00". Optional.
   deadline?: string;
+  // How the deadline was read from the brief when that took a guess, e.g. "Read “next Friday” as
+  // Fri, Dec 18." Only set while `deadline` is the one found in the brief.
+  deadlineNote?: string;
   course?: string;
   title: string;
   summary: string;
@@ -89,6 +92,7 @@ export type PlanDraft = {
   course?: string;
   summary: string;
   deadline?: string;
+  deadlineNote?: string;
   requirements: Requirement[];
   steps: PlanStep[];
 };

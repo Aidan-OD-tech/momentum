@@ -478,3 +478,11 @@ Aidan approved the batch; the details below are Claude Code's choices, for Aidan
 - **H-11:** when the pause dialog's field is emptied and the step has a saved note, a line says "Finish for now will remove your saved note." with a tertiary "Put it back". This warns before the note goes instead of offering an undo afterwards, because Finish for now leaves the screen.
 - **H-10:** a done step opened from the rail has a tertiary "Mark as not done" beside "Back to step N". It puts that step back in progress (`reopenStep`), keeps its note, and leaves other steps alone, so two steps can be in progress; home resumes the lowest-numbered one, as before. Not offered once the final review is finished. The one-level Undo is unchanged.
 - **Not drawn in Figma.** All four use existing components and tokens.
+
+### Fixes from a run of five test briefs on production (2026-12-15)
+
+Claude ran five made-up briefs on the live site; Aidan approved fixing the first three findings. The details are Claude Code's choices, for Aidan to change.
+- **Started work stays in Up next.** Up next is the first assignment the student has started, in list order; with nothing started, the first in the list. Before, a new plan with a sooner deadline took the card from a paused assignment (against "return context first"). Plans not started are in their own group, "Ready to review", under Up next, so the per-row "Ready to review" chip is gone.
+- **Plan review shows each requirement in full.** It showed only the short label of format requirements ("Source requirements"), which hid the rule itself. The short label is still used in the collapsed "From your brief" line while working, and the prompt now asks for a short label that carries the number or value ("12+ sources"), never only the topic.
+- **An interpreted deadline says so.** The model returns `deadlineNote` when the date was relative ("next Friday"), readable two ways (01/02/27) or different by section; plan review shows it under the heading with "Check it against your brief." It is dropped when the student's own deadline replaces the brief's. There is no deadline edit on plan review, so the note has no Edit link.
+- **Not drawn in Figma.** All three use existing components and tokens.

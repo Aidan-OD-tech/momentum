@@ -57,7 +57,7 @@ export function PlanReviewScreen() {
 
   const steps = assignment.steps;
   const due = assignment.deadline ? formatDeadline(assignment.deadline) : null;
-  const chips = substantiveFirst(assignment.requirements).map((r) => ({ key: r.id, text: r.shortLabel ?? r.label }));
+  const chips = substantiveFirst(assignment.requirements).map((r) => ({ key: r.id, text: r.label }));
   if (due) chips.push({ key: "due", text: `Due ${due}` });
 
   function close(focusId: string) {
@@ -115,6 +115,11 @@ export function PlanReviewScreen() {
             {steps.length} {steps.length === 1 ? "step" : "steps"} · about {formatTotalMinutes(totalEstimateMinutes(assignment))} in
             total. Times are approximate.
           </p>
+          {assignment.deadlineNote && (
+            <p className="text-body text-text-secondary">
+              {assignment.deadlineNote} Check it against your brief.
+            </p>
+          )}
         </div>
 
         <section aria-labelledby="summary-heading" className="flex flex-col gap-2">

@@ -13,13 +13,14 @@ Requirements
 - Include the substantive requirements: what the work must argue, answer or show. Keep their qualifiers, for example "takes a clear position on whether access to urban green space improves psychological wellbeing". Use kind "substantive" for these.
 - Use kind "format" for length, sources, citation style, layout and similar rules. Keep the brief's numbers and exceptions, for example "Between 1,350 and 1,650 words, not counting the reference list".
 - Use kind "submission" for how and when to hand the work in, for example "Submit through Turnitin by Fri, Dec 4, 5:00 PM".
-- Write each label as one plain line the student can check. Give a shortLabel of two to five words for format requirements (for example "APA 7th" or "1,500 words"); otherwise use null.
+- Write each label as one plain line the student can check. Give a shortLabel of two to five words for format requirements; otherwise use null. The shortLabel states the rule itself, with its number or value (for example "APA 7th", "1,500 words" or "12+ sources"), never only its topic (not "Citation style" or "Source requirements").
 
 Deadline
 - Give a deadline only if the brief states a due date. Otherwise return null.
 - If the brief gives several dates, use the final submission date as the deadline.
 - Use the format YYYY-MM-DDTHH:mm in 24-hour time. If the brief gives a date but no time, use YYYY-MM-DD and do not make up a time.
 - Today's date is given with the brief. If the brief gives a date without a year, use the next time that date occurs, counting today.
+- deadlineNote: null when the brief states one clear due date. If you had to interpret it, one short sentence saying how, so the student can check it: a relative date (for example "Read “next Friday” as Fri, Dec 18."), a date that can be read two ways (for example "Read 01/02/27 as January 2, not February 1."), or a deadline that differs by group or section (for example "Your brief gives Jan 19 or Jan 20, depending on your section. This uses Jan 20."). Also null when deadline is null.
 
 Title, course and summary
 - title: a short name for the assignment, taken from the brief.

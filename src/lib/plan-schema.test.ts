@@ -128,4 +128,11 @@ describe("schemas", () => {
     delete withoutCourse.course;
     expect(ModelPlanSchema.safeParse(withoutCourse).success).toBe(false);
   });
+
+  it("keeps the deadline note only beside a valid deadline", () => {
+    const note = "Read “next Friday” as Fri, Dec 4.";
+    expect(toPlanDraft(modelPlan({ deadlineNote: ` ${note} ` }))?.deadlineNote).toBe(note);
+    expect(toPlanDraft(modelPlan({ deadline: null, deadlineNote: note }))?.deadlineNote).toBeUndefined();
+    expect(toPlanDraft(modelPlan())?.deadlineNote).toBeUndefined();
+  });
 });

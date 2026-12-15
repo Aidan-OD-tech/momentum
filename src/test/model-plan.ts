@@ -8,6 +8,7 @@ export function modelPlan(overrides: Partial<ModelPlan> = {}): ModelPlan {
     course: "BIO 210",
     summary: "Report on an enzyme experiment.",
     deadline: "2026-12-04T17:00",
+    deadlineNote: null,
     requirements: [
       { label: "Submit on Canvas", shortLabel: null, kind: "submission" },
       { label: "Between 1,000 and 1,500 words", shortLabel: "1,500 words", kind: "format" },

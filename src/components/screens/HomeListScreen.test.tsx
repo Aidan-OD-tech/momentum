@@ -63,34 +63,35 @@ describe("home list", () => {
     expect(levels[1]).toBe(2);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
       "Up next",
+      "Ready to review",
       "After that",
       "No deadline",
       "Finished (2) · kept in this browser",
     ]);
   });
 
-  it("follows the priority order; the first is Up next and isn't repeated below", () => {
+  it("follows the priority order; Up next isn't repeated below, and plans in review have their own group", () => {
     renderList();
     expect(within(section("Up next")).getByRole("heading", { level: 3 })).toHaveTextContent("Lab report 4");
-    expect(rowTitles("After that")).toEqual(["Problem set 6", "Reading response", "Urban green spaces essay"]);
+    expect(rowTitles("Ready to review")).toEqual(["Problem set 6"]);
+    expect(rowTitles("After that")).toEqual(["Reading response", "Urban green spaces essay"]);
     expect(rowTitles("No deadline")).toEqual(["Portfolio reflection"]);
     expect(screen.getAllByRole("heading", { name: "Lab report 4" })).toHaveLength(1);
   });
 
-  it("shows each row's status line, and Ready to review only on the plan in review", () => {
+  it("shows each row's status line", () => {
     renderList();
     const after = section("After that");
-    expect(within(after).getByText("Plan ready · 9 steps · About 4 h 30 min")).toBeInTheDocument();
+    expect(within(section("Ready to review")).getByText("Plan ready · 9 steps · About 4 h 30 min")).toBeInTheDocument();
     expect(within(after).getByText("Not started · 1 step · About 30 min")).toBeInTheDocument();
     expect(within(after).getByText("All steps done · Final check next")).toBeInTheDocument();
-    expect(within(after).getAllByText("Ready to review")).toHaveLength(1);
     expect(within(section("No deadline")).getByText("4 of 9 steps done · About 2 h 30 min of steps left")).toBeInTheDocument();
   });
 
   it("says Due date passed for a deadline before now, without warning words", () => {
     renderList();
     expect(within(section("Up next")).getByText("CHEM 2010 · Due date passed · Mon, Nov 16, 5:00 PM")).toBeInTheDocument();
-    expect(within(section("After that")).getByText("MATH 2210 · Due Fri, Nov 20, 9:00 AM")).toBeInTheDocument();
+    expect(within(section("Ready to review")).getByText("MATH 2210 · Due Fri, Nov 20, 9:00 AM")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\b(overdue|late|behind|urgent)\b|!/i);
   });
 
@@ -120,6 +121,15 @@ describe("home list", () => {
     expect(screen.getAllByRole("button", { name: "Add assignments" })).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Add assignments" }));
     expect(router.push).toHaveBeenCalledWith("/new");
+  });
+
+  it("keeps started work in Up next when a new plan in review is due sooner", () => {
+    const started = makeAssignment("started", 3, { title: "Started essay", deadline: "2026-12-10T17:00" });
+    started.steps[0].status = "done";
+    const fresh = makeAssignment("fresh", 3, { status: "review", title: "New plan", deadline: "2026-11-25T17:00" });
+    renderList({ version: 1, activeAssignmentId: "started", assignments: [started, fresh] });
+    expect(within(section("Up next")).getByRole("heading", { level: 3 })).toHaveTextContent("Started essay");
+    expect(rowTitles("Ready to review")).toEqual(["New plan"]);
   });
 
   describe("Up next", () => {

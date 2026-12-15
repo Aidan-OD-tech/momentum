@@ -13,13 +13,13 @@ import { readBriefDrafts } from "@/lib/brief-drafts";
 import { useBuildQueue } from "@/lib/build-queue";
 import { currentStatusLine, finishedStatusLine, openPath } from "@/lib/home-list";
 import { useMomentumData } from "@/lib/momentum-store";
-import { currentAssignments, deadlinePassed, finishedAssignments, hasDeadline } from "@/lib/priority";
+import { currentAssignments, deadlinePassed, finishedAssignments, hasDeadline, upNextAssignment } from "@/lib/priority";
 import type { Assignment } from "@/lib/types";
 import { useFocusHeading } from "@/lib/use-focus-heading";
 import { cn } from "@/lib/utils";
 
-// "/" once there is at least one assignment (M7-1): Up next, then the other current assignments,
-// then the finished ones. The order comes only from currentAssignments and finishedAssignments.
+// "/" once there is at least one assignment (M7-1): Up next, then the plans ready to review, then the
+// other started assignments, then the finished ones. The order comes only from src/lib/priority.ts.
 // Every screen after this one works on the open assignment, so each button opens its assignment first.
 export function HomeListScreen() {
   const { data, saveStatus, progressSaved, justFinishedId, act } = useMomentumData();
@@ -31,10 +31,14 @@ export function HomeListScreen() {
   const [finishedOpen, setFinishedOpen] = useState(false);
 
   const now = new Date();
-  const [upNext, ...rest] = currentAssignments(data.assignments);
-  // Filtering keeps the priority order within each group.
-  const dated = rest.filter(hasDeadline);
-  const undated = rest.filter((assignment) => !hasDeadline(assignment));
+  const current = currentAssignments(data.assignments);
+  const upNext = upNextAssignment(current);
+  const rest = current.filter((assignment) => assignment !== upNext);
+  // Filtering keeps the priority order within each group. Plans not started yet have their own group.
+  const toReview = rest.filter((assignment) => assignment.status === "review");
+  const started = rest.filter((assignment) => assignment.status !== "review");
+  const dated = started.filter(hasDeadline);
+  const undated = started.filter((assignment) => !hasDeadline(assignment));
   const finished = finishedAssignments(data.assignments);
   const justFinished = data.assignments.find((assignment) => assignment.id === justFinishedId);
   // Briefs kept as drafts but not built: after Error 02 or 03, Stop, a 429 or a reload mid-queue
@@ -126,6 +130,14 @@ export function HomeListScreen() {
             <p className="text-body-l text-text-primary">Nothing in progress.</p>
             {addAssignments("primary")}
           </div>
+        )}
+
+        {toReview.length > 0 && (
+          <Group id="ready-to-review" heading="Ready to review">
+            <ul role="list" className="border-b border-border-default">
+              {toReview.map(currentRow)}
+            </ul>
+          </Group>
         )}
 
         {dated.length > 0 && (

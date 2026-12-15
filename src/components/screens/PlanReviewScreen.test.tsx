@@ -31,6 +31,16 @@ const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const start = () => button("Start step 1");
 
 describe("plan review", () => {
+  it("shows each requirement in full, and how an unclear date was read", () => {
+    const plan = { ...createSamplePlan(), deadlineNote: "Read “next Friday” as Fri, Dec 4." };
+    const empty: MomentumData = { version: 1, activeAssignmentId: null, assignments: [] };
+    const data = reducer(empty, { type: "createPlan", id: "p1", plan, brief: "The brief", deadlineOverride: "", at: "2026-11-17T09:00:00.000Z" });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    renderApp(<PlanReviewScreen />);
+    expect(screen.getByText("Read “next Friday” as Fri, Dec 4. Check it against your brief.")).toBeInTheDocument();
+    for (const requirement of plan.requirements) expect(screen.getByText(requirement.label)).toBeInTheDocument();
+  });
+
   it("shows the derived meta, count and summed total", () => {
     renderReview();
     expect(screen.getByText("PSYC 3024 · Due Fri, Dec 4, 5:00 PM")).toBeInTheDocument();

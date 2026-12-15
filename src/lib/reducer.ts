@@ -47,6 +47,8 @@ function newAssignment({ id, plan, brief, deadlineOverride, at }: NewPlan): Assi
     brief,
     // A deadline the student typed wins over the one found in the brief; blank keeps the plan's.
     deadline: deadlineOverride.trim() || plan.deadline,
+    // The note explains the brief's date, so it goes when the student's own deadline replaces that.
+    deadlineNote: deadlineOverride.trim() ? undefined : plan.deadlineNote,
     course: plan.course,
     title: plan.title,
     summary: plan.summary,
