@@ -1,0 +1,24 @@
+CHEM 2310L – Organic Chemistry Lab I
+Experiment 6: Synthesis of Aspirin – Formal Lab Report
+
+Lab section dates: Tues/Wed Jan 12–13. Report due one week after YOUR lab section at the start of your next lab period (so Tues section = Jan 19, 2:00 PM; Wed section = Jan 20, 2:00 PM). Upload to Gradescope AND bring a printed copy.
+
+This is a FORMAL report, not the worksheet format we used for Experiments 1–5.
+
+Sections required:
+1. Title + abstract (150 words max)
+2. Introduction – reaction background, mechanism drawn out (ChemDraw or neatly by hand and scanned)
+3. Experimental – written in past tense, passive voice, enough detail that someone could repeat it. Include actual masses/volumes from YOUR notebook, not the handout.
+4. Results – theoretical yield, actual yield, percent yield (show the calculation). Melting point range vs literature. IR spectrum with at least 3 peaks labelled and assigned.
+5. Discussion – explain your percent yield (sources of loss), purity based on MP and the FeCl3 test, and one improvement you would make.
+6. Conclusion – 3–5 sentences.
+7. References – ACS style, minimum 2 (the lab manual counts as one).
+8. Appendix – scanned carbon copy pages from your notebook, signed by your TA.
+
+Pre-lab questions (5 questions on Gradescope) must be done BEFORE you come to lab or you can't do the experiment.
+
+Post-lab questions 1–4 from the manual go in the appendix as well.
+
+Group policy: you collect data with your bench partner but the report is individual. Do not share Results or Discussion text. Shared data tables are fine.
+
+Points: Pre-lab 10, Report 80, Notebook 10 = 100 pts. Reports more than 1 lab period late receive zero.

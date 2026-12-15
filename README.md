@@ -96,4 +96,4 @@ Without a key, everything except building a plan works, and building shows an er
 - [FEATURES.md](FEATURES.md): feature list
 - [docs/status.md](docs/status.md): what's built and verified
 - [docs/decisions.md](docs/decisions.md): decisions and their reasons
-- [docs/evidence/](docs/evidence/): heuristic evaluation, accessibility, measurement, AI log, session guide
+- [docs/evidence/](docs/evidence/): heuristic evaluation, accessibility, measurement, AI log, session guide, test run of five briefs
