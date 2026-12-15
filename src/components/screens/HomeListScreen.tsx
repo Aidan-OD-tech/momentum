@@ -95,22 +95,19 @@ export function HomeListScreen() {
             <span className="flex h-lh items-center text-text-primary">
               <CheckIcon />
             </span>
-            {justFinished.title}: all steps done. Your plan and final check are kept in this browser. Submission happens in
-            Turnitin. Momentum doesn’t submit or track it.
+            {justFinished.title}: all steps done. Your plan and final check are kept in this browser. You submit it
+            yourself, wherever your course says.
           </p>
         )}
 
-        {/* From 600 px the button sits beside the h1 with the intro below both; narrower, the intro
-            stays under the h1 and the button comes after it (M7d compose C1). Tab order is the same. */}
+        {/* The button sits beside the h1 and wraps under it when there isn't room. The caption about the
+            order went in the Margin notes pass: the dates show it. */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
             Your assignments
           </h1>
-          <p className="order-1 basis-full text-body text-text-secondary sm:order-2">
-            Soonest deadline first. Time left adds up the estimates for steps you haven’t finished, so it’s approximate.
-          </p>
           {/* With nothing in progress, the empty state's Primary button is the only one. */}
-          {upNext && <div className="order-2 pt-2 sm:order-1 sm:pt-0">{addAssignments("secondary")}</div>}
+          {upNext && addAssignments("secondary")}
         </div>
 
         {upNext ? (

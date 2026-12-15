@@ -12,7 +12,8 @@ type ReturnNoteProps = {
   onShow?: () => void;
 };
 
-// Return note v2 (Figma). Render it only when the step has a note.
+// Return note v2 (Figma), in Margin notes dress: the note is the student's own words, so it is set in
+// their hand (Caveat) on faint ruled lines. The label is in blue pencil. Render it only when the step has a note.
 export function ReturnNote({ note, savedAt, variant, onHide, onShow }: ReturnNoteProps) {
   if (variant === "hidden") {
     return (
@@ -42,11 +43,11 @@ export function ReturnNote({ note, savedAt, variant, onHide, onShow }: ReturnNot
         <NoteIcon />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="text-label text-text-secondary">
-          {isStatic ? "Your note" : "Where you left off"}
+        <p className={isStatic ? "text-label text-text-secondary" : "text-label text-accent-pencil"}>
+          {isStatic ? "Your note" : "You stopped here"}
           {saved}
         </p>
-        <p className="text-body-l text-text-primary">“{note}”</p>
+        <p className="ruled font-hand text-note text-text-primary">{note}</p>
       </div>
       {!isStatic && (
         <Button variant="tertiary" onClick={onHide} className="self-start">

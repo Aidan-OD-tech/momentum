@@ -73,7 +73,7 @@ describe("brief entry with several briefs", () => {
     renderNew();
     expect(screen.getByRole("heading", { level: 1, name: "Add this week’s assignments" })).toBeInTheDocument();
     expect(
-      screen.getByText("Paste each brief on its own. Momentum builds one plan per brief, one at a time, and you review each plan before you start."),
+      screen.getByText("Paste each brief on its own. Each one becomes its own plan, built one at a time, and you review each before you start."),
     ).toBeInTheDocument();
   });
 

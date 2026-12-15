@@ -28,7 +28,7 @@ type WorkingStepProps = {
 };
 
 // The main column of the working-step screen. A done step (opened from the rail or a URL) shows without
-// Mark complete, Pause for later or the timer, and with one way back: to the step in progress, or home.
+// Mark step done, Pause here or the timer, and with one way back: to the step in progress, or home.
 export function WorkingStep({
   step,
   stepNumber,
@@ -46,12 +46,12 @@ export function WorkingStep({
   const done = step.status === "done";
 
   return (
-    <main className="flex w-full max-w-column flex-col gap-6">
+    <main className="flex w-full max-w-column flex-col gap-6 wide:box-content wide:border-l wide:border-decor-margin-rule wide:pt-step-top wide:pb-16 wide:pl-8">
       <header className="flex flex-col gap-2">
         <p className="text-caption text-text-tertiary">
           Step {stepNumber} of {stepCount} · about {formatMinutes(step.estimateMin)} for the full step
         </p>
-        <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+        <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
           {step.title}
         </h1>
         {step.intro && <p className="text-body-l text-text-secondary">{step.intro}</p>}
@@ -102,7 +102,7 @@ export function WorkingStep({
       ) : (
         <div className="flex flex-wrap gap-3">
           <Button variant="primary" onClick={onMarkComplete}>
-            Mark complete
+            Mark step done
           </Button>
           <PauseDialog
             stepNumber={stepNumber}

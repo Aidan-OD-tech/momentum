@@ -103,13 +103,13 @@ export function BriefEntryScreen(props: BriefEntryScreenProps) {
           </Link>
         )}
         <div className="flex flex-col gap-3">
-          <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
             {variant === "week" ? "Add this week’s assignments" : "Turn an assignment brief into small, doable steps."}
           </h1>
           <p className="text-body-l text-text-secondary">
             {variant === "week"
-              ? "Paste each brief on its own. Momentum builds one plan per brief, one at a time, and you review each plan before you start."
-              : "Paste your brief. Momentum suggests a plan of steps you can adjust. You do the work in your own tools."}
+              ? "Paste each brief on its own. Each one becomes its own plan, built one at a time, and you review each before you start."
+              : "Paste your brief. You’ll get a plan of small steps to adjust before you start. The work stays in your own tools."}
           </p>
         </div>
 

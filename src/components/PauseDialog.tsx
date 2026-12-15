@@ -26,7 +26,7 @@ export function PauseDialog(props: PauseDialogProps) {
   return (
     <Dialog>
       <DialogPrimitive.Trigger asChild>
-        <Button variant="secondary">Pause for later</Button>
+        <Button variant="secondary">Pause here</Button>
       </DialogPrimitive.Trigger>
       <DialogContent
         onOpenAutoFocus={(event) => {
@@ -91,7 +91,7 @@ function PauseForm({ stepNumber, initialText, savedNote, onDraftChange, onFinish
     >
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <DialogTitle className="text-heading-l text-text-primary">Where did you leave off?</DialogTitle>
+          <DialogTitle className="font-serif text-heading-l text-text-primary">Where did you leave off?</DialogTitle>
           <DialogDescription className="text-body text-text-secondary">
             Step {stepNumber} stays in progress. Add a note for next time if it helps.
           </DialogDescription>

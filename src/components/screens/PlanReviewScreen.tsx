@@ -108,12 +108,11 @@ export function PlanReviewScreen() {
       <main className="mx-auto flex w-full max-w-home flex-col gap-8 px-4 pt-12 pb-16">
         <div className="flex flex-col gap-2">
           <p className="text-caption text-text-tertiary">{assignmentMeta(assignment)}</p>
-          <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
             {assignment.title}
           </h1>
           <p className="text-body text-text-secondary">
-            {steps.length} {steps.length === 1 ? "step" : "steps"} · about {formatTotalMinutes(totalEstimateMinutes(assignment))} in
-            total. Times are approximate.
+            {steps.length} {steps.length === 1 ? "step" : "steps"} · about {formatTotalMinutes(totalEstimateMinutes(assignment))}
           </p>
           {assignment.deadlineNote && (
             <p className="text-body text-text-secondary">
@@ -172,7 +171,7 @@ export function PlanReviewScreen() {
                 </span>
                 <div className="flex flex-1 flex-col gap-1">
                   <p className="text-body-strong text-text-primary">Requirements updated. Your final checklist now matches.</p>
-                  <p className="text-body text-text-secondary">Check that your steps still fit. Momentum hasn’t changed them.</p>
+                  <p className="text-body text-text-secondary">Your steps are as you left them. Check they still fit.</p>
                 </div>
                 <Button variant="tertiary" onClick={() => setFocusTarget({ id: "steps-heading" })}>
                   Review steps
@@ -185,7 +184,7 @@ export function PlanReviewScreen() {
         <section aria-labelledby="steps-heading" className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 id="steps-heading" tabIndex={-1} className="text-heading-m text-text-primary focus-visible:shadow-none">
+              <h2 id="steps-heading" tabIndex={-1} className="font-serif text-heading-m text-text-primary focus-visible:shadow-none">
                 Suggested steps
               </h2>
               {!editing && (
@@ -239,7 +238,7 @@ export function PlanReviewScreen() {
         <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-4 border-t border-border-default bg-surface-page p-4">
           {/* While an edit card is open, the caption gives the reason Start step 1 is unavailable (H-14). */}
           <p id="start-caption" className="text-caption text-text-secondary">
-            {editing ? "Finish editing to start." : `Step 1 is about ${formatMinutes(steps[0].estimateMin)}. You’ll see one step at a time while you work.`}
+            {editing ? "Finish editing to start." : `Step 1 is about ${formatMinutes(steps[0].estimateMin)}. The rest can wait.`}
           </p>
           <Button variant="primary" aria-disabled={Boolean(editing)} aria-describedby={editing ? "start-caption" : undefined} onClick={startStep1}>
             Start step 1
