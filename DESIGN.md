@@ -156,5 +156,6 @@ Every control shows the token focus ring on `:focus-visible` (2px white inner, 4
 - **Don't** use color as the only signal. Done steps are struck through and checked, not just grayed out.
 - **Don't** add shadows beyond the dialog and side panel. **Don't** add an accent color, celebrations, streaks or countdown pressure.
 - **Don't** put `text/tertiary` body text on `surface/subtle` (4.35:1).
+- **Do** keep Start step 1 in view on plan review: its row sticks to the bottom of the window (`sticky bottom-0`, top border, page surface, no shadow), and `scroll-padding-bottom` in `globals.css` keeps a focused control clear of it.
 - **Do** keep Mark complete within 700px of the top at 1280×800, and keep layouts free of horizontal scroll down to 375px.
 - **Don't** introduce Material 3 styling or a broad aesthetic redesign.

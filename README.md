@@ -74,7 +74,7 @@ Without a key, everything except building a plan works, and building shows an er
 ## Known limitations
 
 - **One browser only.** Plans and notes live in this browser's storage. Another browser or device won't see them, and clearing site data deletes them.
-- **Estimates are approximate and tend to run long.** The model's step times and step counts vary between runs, so "time left" is a rough guide, not a schedule.
+- **Estimates are approximate.** The model's step times and step counts vary between runs, and no plan has been timed against real work, so "time left" is a rough guide, not a schedule.
 - **Plans depend on the brief.** A vague brief gives a vague plan; a brief with no clear task gets a "couldn't find clear requirements" message.
 - **The weekly upload stops if the tab is closed or reloaded.** Briefs not built yet are kept as drafts, but building doesn't resume on its own.
 - **Two open tabs** stay in sync, but after a reload whichever tab saved last decides which assignment opens.
@@ -86,7 +86,7 @@ Without a key, everything except building a plan works, and building shows an er
 
 - Run task-based sessions with students and fix what they struggle with first.
 - Do a full screen-reader pass and fix what it finds.
-- Bring the time estimates closer to reality, so the plan feels less daunting.
+- Time real work against a plan, to see how close the estimates are.
 - Let an interrupted weekly upload pick up where it stopped.
 - Optional sync across devices, so a plan started on one laptop can be continued on another.
 
