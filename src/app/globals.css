@@ -31,6 +31,8 @@
   --color-progress-track: var(--progress-track);
   --color-progress-fill: var(--progress-fill);
   --color-overlay-scrim: var(--overlay-scrim);
+  --color-accent-pencil: var(--accent-pencil);
+  --color-decor-margin-rule: var(--decor-margin-rule);
 
   /* shadcn's semantic names, mapped onto the tokens above (see :root below) */
   --color-background: var(--background);
@@ -83,28 +85,33 @@
   --breakpoint-wide: 60rem;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Titles (Margin notes). font-serif is applied by the title type styles below, never on its own. */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  /* The student's own note, and nothing else: never instructions or labels. */
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
 }
 
 /*
  * Type styles. One utility each: size, line height, weight and letter spacing together.
- * Source: handoff "Type (Inter)". Link has no entry here because it also needs an underline;
+ * Source: handoff "Type (Inter)", with Margin notes titles (2026-12-15): display and the two headings are
+ * Newsreader 500 and always go with font-serif; everything else is Inter. Link has no entry here because it also needs an underline;
  * see the text-link utility further down.
  */
 @theme inline {
   --text-display: 32px;
   --text-display--line-height: 40px;
-  --text-display--font-weight: 600;
-  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.01em;
 
   --text-heading-l: 24px;
   --text-heading-l--line-height: 32px;
-  --text-heading-l--font-weight: 600;
-  --text-heading-l--letter-spacing: -0.01em;
+  --text-heading-l--font-weight: 500;
+  --text-heading-l--letter-spacing: -0.005em;
 
   --text-heading-m: 18px;
   --text-heading-m--line-height: 26px;
-  --text-heading-m--font-weight: 600;
-  --text-heading-m--letter-spacing: -0.005em;
+  --text-heading-m--font-weight: 500;
+  --text-heading-m--letter-spacing: 0em;
 
   --text-body-l: 16px;
   --text-body-l--line-height: 26px;
@@ -129,6 +136,40 @@
   --text-label: 12px;
   --text-label--line-height: 16px;
   --text-label--font-weight: 600;
+}
+
+/*
+ * The student's own note, in Caveat (font-hand). Larger than body text because handwriting reads small.
+ * Only ever their words: never instructions, labels or anything read in a hurry.
+ */
+@theme inline {
+  --text-note: 22px;
+  --text-note--line-height: 32px;
+  --text-note--font-weight: 500;
+}
+
+/*
+ * Pencil marks draw themselves once (PencilMarks.tsx): with pathLength 1 and a dash of 1, moving the
+ * dash offset from 1 to 0 reveals the stroke along its length.
+ * Strong ease-out, short, and no exit. Components add motion-reduce:animate-none.
+ */
+@theme inline {
+  --animate-pencil: pencil-draw 450ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+}
+
+@keyframes pencil-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Faint ruled lines under the student's note, one per line of text-note (the paper's only ruling). */
+@utility ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--border-rule) calc(100% - 1px));
+  background-size: 100% 32px; /* the text-note line height */
 }
 
 /* Link: Body Strong, underlined. For text-link buttons only. */

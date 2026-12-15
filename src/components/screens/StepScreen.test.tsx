@@ -74,7 +74,7 @@ describe("a done step can be marked not done (H-10)", () => {
       "upcoming",
       "upcoming",
     ]);
-    expect(screen.getByRole("button", { name: "Mark complete" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Mark step done" })).toBeInTheDocument();
     expect(screen.queryByText("You marked this step done.")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
   });

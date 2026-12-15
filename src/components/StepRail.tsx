@@ -24,7 +24,7 @@ export function StepRail({ assignment, currentNumber }: StepRailProps) {
     .filter(({ step, number }) => step.status !== "upcoming" || number === currentNumber);
 
   return (
-    <nav aria-label="Your steps" className="flex w-full flex-col gap-6 wide:w-rail wide:shrink-0">
+    <nav aria-label="Your steps" className="flex w-full flex-col gap-6 wide:mr-8 wide:w-rail wide:shrink-0 wide:pt-step-top">
       <Progress done={countDoneSteps(assignment)} total={assignment.steps.length} labelPosition="above" />
       <ol className="flex flex-col gap-1">
         {rows.map(({ step, number }) => (

@@ -73,7 +73,7 @@ function PanelBody({ tab, onTabChange }: { tab: PanelTab; onTabChange: (tab: Pan
       <TabsContent value="plan" className="flex flex-col gap-4">
         <p className="text-body text-text-secondary">
           {assignment.title} · {stepCount} {stepCount === 1 ? "step" : "steps"} · about{" "}
-          {formatTotalMinutes(totalEstimateMinutes(assignment))} in total, approximate
+          {formatTotalMinutes(totalEstimateMinutes(assignment))} in total
         </p>
         <ol className="border-b border-border-default">
           {assignment.steps.map((step, index) => (

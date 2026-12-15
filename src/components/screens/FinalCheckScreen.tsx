@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle } from "@/components/CheckCircle";
+import { PencilTick } from "@/components/PencilMarks";
 import { SubmissionReminder } from "@/components/SubmissionReminder";
 import { usePanel } from "@/components/SidePanel";
 import { TopBar } from "@/components/TopBar";
@@ -51,9 +51,9 @@ export function FinalCheckScreen() {
       <TopBar mode="session" context={assignmentContext(assignment)} saveStatus={saveStatus} />
       <main className="mx-auto flex w-full max-w-column flex-col gap-6 px-4 pt-12 pb-16">
         <div className="flex flex-col gap-4">
-          <CheckCircle />
+          <PencilTick />
           <div className="flex flex-col gap-1">
-            <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
               All {stepCount} {stepCount === 1 ? "step" : "steps"} done.
             </h1>
             <p className="text-body-l text-text-secondary">
@@ -64,10 +64,10 @@ export function FinalCheckScreen() {
 
         <section aria-labelledby="final-check-heading" className="flex flex-col gap-6 rounded-lg border border-border-default p-6">
           <div className="flex flex-col gap-1">
-            <h2 id="final-check-heading" className="text-heading-m text-text-primary">
+            <h2 id="final-check-heading" className="font-serif text-heading-m text-text-primary">
               Before you submit, check your document against the brief
             </h2>
-            <p className="text-body text-text-secondary">Tick these off yourself. Momentum can’t see your document.</p>
+            <p className="text-body text-text-secondary">Check each one against your document. Momentum never sees it, so the ticks are yours.</p>
           </div>
           <ul role="list" className="flex flex-col gap-4">
             {checklist.map((requirement) => (

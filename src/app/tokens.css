@@ -2,32 +2,39 @@
  * Momentum design tokens.
  * Source: docs/reference/Momentum v2 — implementation handoff.pdf ("Design tokens", "Effects", "Layout").
  * Names follow the Figma variables with the slash turned into a hyphen (text/primary -> --text-primary).
- * Light mode only. globals.css exposes these to Tailwind; components never use raw values.
+ * Light mode only. Palette: "Margin notes" (2026-12-15): warm paper, ink, and blue pencil as the one accent.
+ * globals.css exposes these to Tailwind; components never use raw values.
  */
 
 :root {
   /* Color */
-  --text-primary: #111111;
-  --text-secondary: #525252;
-  --text-tertiary: #737373;
-  --text-on-primary: #ffffff;
+  --text-primary: #1d1c1a; /* Ink */
+  --text-secondary: #6b675f; /* Graphite: 5.3:1 on paper, 4.8:1 on margin */
+  --text-tertiary: #726d66; /* Faint graphite: 4.8:1 on paper, 4.6:1 on sunken; not for body text on margin (4.4:1) */
+  --text-on-primary: #fbf8f1; /* Paper */
 
-  --surface-page: #ffffff;
-  --surface-subtle: #f5f5f5;
-  --surface-sunken: #fafafa;
+  --surface-page: #fbf8f1; /* Paper */
+  --surface-subtle: #f2ecdf; /* Margin */
+  --surface-sunken: #f6f2e8; /* between paper and margin */
 
-  --border-default: #e5e5e5;
-  --border-input: #949494; /* text fields only: 3.03:1 on white (WCAG 1.4.11) */
-  --border-rule: #d4d4d4; /* secondary buttons, stepper, upcoming badge, dashed note row */
-  --border-strong: #111111;
+  --border-default: #e8e1d3;
+  --border-input: #8f897e; /* text fields only: 3.27:1 on paper (WCAG 1.4.11) */
+  --border-rule: #d6cebf; /* secondary buttons, stepper, upcoming badge, dashed note row */
+  --border-strong: #1d1c1a;
 
-  --action-primary: #111111;
+  --action-primary: #1d1c1a;
   --action-primary-hover: #000000;
 
-  --progress-track: #e5e5e5;
-  --progress-fill: #111111;
+  --progress-track: #e8e1d3;
+  --progress-fill: #1d1c1a;
 
-  --overlay-scrim: color-mix(in srgb, #111111 32%, transparent);
+  --overlay-scrim: color-mix(in srgb, #1d1c1a 32%, transparent);
+
+  /* Blue pencil: the one accent. It only ever means "look here": the focus ring, the current step,
+     the You stopped here and Done when labels, and the drawn marks. 6.0:1 on paper, 5.4:1 on margin. */
+  --accent-pencil: #2e57c9;
+  /* The red margin rule beside the working step. Decoration only: never text or a control's edge. */
+  --decor-margin-rule: #e2a397;
 
   /* Radius (full is Tailwind's built-in rounded-full) */
   --radius-sm: 6px; /* buttons, inputs, chips */
@@ -35,9 +42,9 @@
   --radius-lg: 12px; /* cards, dialogs */
 
   /* Effects */
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 6px #111111; /* 2px white inner, 4px dark outer */
-  --dialog-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
-  --side-panel-shadow: -8px 0 32px rgb(0 0 0 / 0.1); /* used from M2 */
+  --focus-ring: 0 0 0 2px #fbf8f1, 0 0 0 6px #2e57c9; /* 2px paper inner, 4px blue pencil outer */
+  --dialog-shadow: 0 12px 32px rgb(29 28 26 / 0.14);
+  --side-panel-shadow: -8px 0 32px rgb(29 28 26 / 0.12);
 
   /* Named layout sizes (spacing steps 4 to 64 come from Tailwind's 4px unit, see DESIGN.md) */
   --size-top-bar: 64px;

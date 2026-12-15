@@ -51,13 +51,11 @@ describe("home list", () => {
     expect(within(section("Up next")).getByRole("button", { name: "Review plan" })).toBeInTheDocument();
   });
 
-  it("puts h1 first, focused, then h2 groups, and the intro line", () => {
+  it("puts h1 first, focused, then h2 groups, with no caption explaining the order", () => {
     renderList();
     const h1 = screen.getByRole("heading", { level: 1, name: "Your assignments" });
     expect(h1).toHaveFocus();
-    expect(
-      screen.getByText("Soonest deadline first. Time left adds up the estimates for steps you haven’t finished, so it’s approximate."),
-    ).toBeInTheDocument();
+    expect(screen.queryByText(/Soonest deadline first/)).not.toBeInTheDocument();
     const levels = screen.getAllByRole("heading").map((h) => Number(h.tagName.slice(1)));
     expect(levels[0]).toBe(1);
     expect(levels[1]).toBe(2);
@@ -237,7 +235,7 @@ describe("Finish review, then the home list", () => {
   }
 
   const LINE =
-    "Urban green spaces essay: all steps done. Your plan and final check are kept in this browser. Submission happens in Turnitin. Momentum doesn’t submit or track it.";
+    "Urban green spaces essay: all steps done. Your plan and final check are kept in this browser. You submit it yourself, wherever your course says.";
 
   it("shows the completion line once; a reload clears it", () => {
     store(mixedHomeList());

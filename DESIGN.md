@@ -4,7 +4,7 @@ Momentum's visual system and design rules, in the Google Stitch DESIGN.md format
 
 ## Overview
 
-**Creative North Star: "The annotated brief."** Ink on paper: near-black text and actions on white, gray for secondary information, and no accent color. The interface should read like a calm, well-marked page, not a dashboard.
+**Creative North Star: "The annotated brief."** Taken literally since the Margin notes makeover (2026-12-15): the printed page and a tutor's blue pencil. Warm paper, ink for text and actions, graphite for secondary information, a serif for titles, and one accent, blue pencil, that only ever means "look here". The student's own note is in their own hand. The interface should read like a calm, well-marked page, not a dashboard.
 
 The system optimizes for:
 - **Re-entry:** a returning student sees where they left off and the next action within one glance.
@@ -19,9 +19,9 @@ Operating Conditions (see PRODUCT.md) turn into these rules:
 **Accessibility:** WCAG 2.2 AA target. Full keyboard operation, token focus ring on every control, `motion-reduce` respected.
 
 **Layout:**
-- Desktop first: 1440 design width, checked at 1280×800. Keep Mark complete within 700px of the top at 1280×800.
+- Desktop first: 1440 design width, checked at 1280×800. Keep Mark step done within 700px of the top at 1280×800.
 - Top bar: 64px (`h-top-bar`), 32px side padding, 1px bottom border.
-- Working step: 220px rail (`w-rail`), 64px gap, 640px column (`max-w-column`), centered, 40px top padding (`pt-step-top`), 24px between main sections (`gap-6`). Below 960px (`wide:`) the rail stacks above the column.
+- Working step: 220px rail (`w-rail`), 640px column (`max-w-column`), centered, 40px top padding (`pt-step-top`), 24px between main sections (`gap-6`). From 960px (`wide:`) a red margin rule (`decor/margin-rule`) runs down the column's left edge from the top bar to the bottom of the window, with 32px either side of it. Below 960px the rail stacks above the column and there is no rule.
 - Home, completed home, brief entry and plan review: 720 column (`max-w-home`). Final check: 640 (`max-w-column`). Step-complete card: 560 (`max-w-complete-card`) on `surface/subtle`. Building: 480 (`max-w-building`). Error card: 560 (`max-w-error-card`) on `surface/subtle`.
 - Spacing uses Tailwind's 4px unit, these steps only:
 
@@ -46,46 +46,54 @@ Operating Conditions (see PRODUCT.md) turn into these rules:
 
 ## Colors
 
-Light mode only. Neutral grayscale with no accent; emphasis comes from weight and near-black fills.
+Light mode only. Warm paper and ink (the Margin notes palette, 2026-12-15). Emphasis comes from weight and ink fills; blue pencil is the one accent and only ever means "look here".
 
 | Token | Value | Name | Use |
 | --- | --- | --- | --- |
-| `text/primary` | #111111 | Ink | Body text, headings |
-| `text/secondary` | #525252 | Pencil | Supporting text, labels, progress text |
-| `text/tertiary` | #737373 | Faint pencil | Captions, estimates, placeholders, disabled text |
-| `text/on-primary` | #ffffff | Paper | Text on primary buttons and checked checkboxes |
-| `surface/page` | #ffffff | Paper | Page, cards, dialogs |
-| `surface/subtle` | #f5f5f5 | Margin | Step-complete background, "Next up" well, hover on secondary |
-| `surface/sunken` | #fafafa | Underlay | Return note on the working step |
-| `border/default` | #e5e5e5 | Hairline | Dividers, cards, chips |
-| `border/input` | #949494 | Field rule | Text fields and text areas at rest (3.03:1 on white, M6) |
-| `border/rule` | #d4d4d4 | Rule | Secondary buttons, the estimate stepper, the upcoming-step badge, the dashed hidden-note row, the review tick |
-| `border/strong` | #111111 | Ink rule | Focused inputs, checkbox outline |
-| `action/primary` | #111111 | Ink | Primary button, checked checkbox |
+| `text/primary` | #1d1c1a | Ink | Body text, headings |
+| `text/secondary` | #6b675f | Graphite | Supporting text, labels, progress text |
+| `text/tertiary` | #726d66 | Faint graphite | Captions, estimates, placeholders, disabled text |
+| `text/on-primary` | #fbf8f1 | Paper | Text on primary buttons and checked checkboxes |
+| `surface/page` | #fbf8f1 | Paper | Page, cards, dialogs |
+| `surface/subtle` | #f2ecdf | Margin | Step-complete background, "Next up" well, hover on secondary |
+| `surface/sunken` | #f6f2e8 | Underlay | Return note on the working step |
+| `border/default` | #e8e1d3 | Hairline | Dividers, cards, chips |
+| `border/input` | #8f897e | Field rule | Text fields and text areas at rest (3.27:1 on paper) |
+| `border/rule` | #d6cebf | Rule | Secondary buttons, the estimate stepper, the upcoming-step badge, the dashed hidden-note row, the review tick |
+| `border/strong` | #1d1c1a | Ink rule | Focused inputs, checkbox outline |
+| `action/primary` | #1d1c1a | Ink | Primary button, checked checkbox |
 | `action/primary-hover` | #000000 | Deep ink | Primary hover |
-| `progress/track` | #e5e5e5 | Hairline | Empty progress segments |
-| `progress/fill` | #111111 | Ink | Filled progress segments |
-| `overlay/scrim` | #111111 at 32% | Shade | Behind dialogs and the side panel |
+| `progress/track` | #e8e1d3 | Hairline | Empty progress segments |
+| `progress/fill` | #1d1c1a | Ink | Filled progress segments |
+| `overlay/scrim` | #1d1c1a at 32% | Shade | Behind dialogs and the side panel |
+| `accent/pencil` | #2e57c9 | Blue pencil | The one accent, "look here" only: the focus ring, the step in progress in the rail, the "You stopped here" and "Done when" labels, the pencil marks (`PencilMarks.tsx`). Never a button fill, never body text, never the only signal |
+| `decor/margin-rule` | #e2a397 | Margin rule | The red rule beside the working step. Decoration only: never text or a control's edge |
 
 Tailwind classes: `bg-surface-subtle`, `text-text-secondary`, `border-border-default`, `bg-action-primary`, and so on. Default Tailwind colors are removed, so only these exist.
 
-Contrast on white: Ink 18.9:1, Pencil 7.8:1, Faint pencil 4.7:1 (4.35:1 on `surface/subtle`, which is below AA for body text). `border/input` (#949494) is 3.03:1 against white and `surface/page`, the lightest neutral that meets the 3:1 non-text minimum for a field's only boundary (WCAG 1.4.11, M6). Focus turns it `border/strong`, 6.22:1 against the resting border. `border/rule` (#d4d4d4, 1.48:1) stays on controls identified by their text or number, and on decoration.
+Contrast on paper: Ink 16.1:1, Graphite 5.3:1, Faint graphite 4.8:1 (4.6:1 on `surface/sunken`, 4.4:1 on `surface/subtle`, which is below AA for body text), Blue pencil 6.0:1 (5.4:1 on margin). `border/input` is 3.27:1 against paper, above the 3:1 non-text minimum for a field's only boundary (WCAG 1.4.11). `border/rule` stays on controls identified by their text or number, and on decoration. `src/tokens.test.ts` checks these pairs.
 
 ## Typography
 
-Inter (`--font-inter`), system-ui fallback. Fixed pixel sizes (product register). One utility per style sets size, line height, weight and letter spacing together:
+Three faces, each with one job (Margin notes, 2026-12-15), all served by `next/font`:
+- **Newsreader** (`font-serif`, `--font-newsreader`, optical sizes on) for titles: `text-display`, `text-heading-l`, `text-heading-m` and the wordmark. Those three styles always go with `font-serif`.
+- **Inter** (`font-sans`, the default) for everything read to act or click on: body, buttons, labels, fields.
+- **Caveat** (`font-hand`, `text-note`) only for the student's own saved note. Never instructions, labels or anything read in a hurry.
+
+Fixed pixel sizes (product register). One utility per style sets size, line height, weight and letter spacing together:
 
 | Utility | Size / line | Weight | Tracking | Use |
 | --- | --- | --- | --- | --- |
-| `text-display` | 32 / 40 | 600 | -0.02em | Step title, screen h1 |
-| `text-heading-l` | 24 / 32 | 600 | -0.01em | Section headings |
-| `text-heading-m` | 18 / 26 | 600 | -0.005em | Card and "Next up" titles |
+| `text-display` | 32 / 40 | 500 | -0.01em | Step title, screen h1 (Newsreader) |
+| `text-heading-l` | 24 / 32 | 500 | -0.005em | Section headings (Newsreader) |
+| `text-heading-m` | 18 / 26 | 500 | 0 | Card and "Next up" titles, the wordmark (Newsreader) |
 | `text-body-l` | 16 / 26 | 400 | | Notes, primary reading text |
 | `text-body-l-strong` | 16 / 26 | 500 | | Emphasis in large body |
 | `text-body` | 14 / 22 | 400 | | Default body |
 | `text-body-strong` | 14 / 22 | 500 | | Button labels |
 | `text-caption` | 13 / 20 | 400 | | Estimates, progress text, helper lines |
-| `text-label` | 12 / 16 | 600 | | Small labels ("Where you left off") |
+| `text-label` | 12 / 16 | 600 | | Small labels ("You stopped here") |
+| `text-note` | 22 / 32 | 500 | | The student's note, in Caveat, on faint ruled lines (`ruled`) |
 | `text-link` | Body Strong, underlined | 500 | | Tertiary text-link buttons only |
 
 Use typographic apostrophes and quotes (’ “ ”), as in Figma.
@@ -100,7 +108,7 @@ Flat by default. Hierarchy comes from borders, gray surfaces and type, not shado
 
 ## Components
 
-Every control shows the token focus ring on `:focus-visible` (2px white inner, 4px #111111 outer; one rule in `globals.css`, with a transparent outline for forced-colors mode). Transitions use `motion-reduce:transition-none`.
+Every control shows the token focus ring on `:focus-visible` (2px paper inner, 4px blue pencil outer; one rule in `globals.css`, with a transparent outline for forced-colors mode). Transitions use `motion-reduce:transition-none`.
 
 **Buttons** (`ui/button.tsx`). 44px (`h-button`) for primary and secondary, 32px (`h-button-text`) for tertiary, `rounded-sm`.
 - Primary: Ink fill, Paper text. Hover: `action/primary-hover`. Disabled: `surface/subtle` fill, `text/tertiary`, not-allowed cursor.
@@ -127,7 +135,7 @@ Every control shows the token focus ring on `:focus-visible` (2px white inner, 4
 **Side panel / Sheet** (Plan, Original brief tabs). 520 (`max-w-side-panel`), docked right, full height, `shadow-side-panel`, full width below 600px. Opens on the Plan tab; arrow keys switch tabs.
 
 **Return note.**
-- Shown: `surface/sunken` well with the label "Where you left off · <saved time>" and a Hide note button.
+- Shown: `surface/sunken` well with the label "You stopped here · <saved time>" in blue pencil, the note in Caveat on ruled lines, and a Hide note button.
 - Hidden: a dashed `border/rule` row reading "Your note is hidden for this step." with Show note.
 - Static (home, review): Paper with a "Your note" label.
 - Hiding never deletes the note.
@@ -140,7 +148,11 @@ Every control shows the token focus ring on `:focus-visible` (2px white inner, 4
 
 **Save status** (top bar). "Saved in this browser" only after a confirmed write; "Couldn’t save in this browser" when a write fails. Hidden on brief entry, building and the errors, until a plan exists (handoff decision 4).
 
-**Sizes:** plan badge 24px (`size-badge`), wordmark square 20px (`size-logo`).
+**Wordmark** (`Wordmark.tsx`). The Bookmark mark (an ink rounded square with a blue-pencil bookmark tucked into its top edge: the place you left off) beside "Momentum" in Newsreader. `src/app/icon.svg` is the same mark as the favicon.
+
+**Step complete and final check.** A blue-pencil tick (`PencilTick`) instead of an icon in a circle, then the heading ("Step 3, done.").
+
+**Sizes:** plan badge 24px (`size-badge`), wordmark mark 20px (`size-logo`).
 
 ## Do's and Don'ts
 
@@ -149,12 +161,15 @@ Every control shows the token focus ring on `:focus-visible` (2px white inner, 4
 - **Do** derive every count (steps, segments, "n of N") from the data. **Never** assume six steps.
 - **Never** write "submitted". **Never** write "saved" unless a write succeeded. "Progress saved" appears only right after a confirmed Finish for now.
 - **Never** imply the final check verifies the work. It is the student's own review of their requirements.
-- **Do** write estimates as approximate ("about 30 min for the full step").
+- **Do** write estimates as approximate ("about 30 min for the full step"), **once** per number: "about" is enough, never "about … approximate".
+- **Do** write in the second person, present tense, about the student's work. Momentum doesn't narrate itself; a limit is said once, where it changes what the student does (the final check: "Momentum never sees it, so the ticks are yours").
+- **Don't** caption how a screen is sorted or works when the screen already shows it.
 - **Do** store `doneWhen` as the criterion only; the component adds "Done when" (or uses `doneWhenSentence`).
 - **Never** delete user text on close, hide or failed save. Keep it in memory and say honestly that saving failed.
 - **Do** keep one primary action per view, as visible text. **Don't** hide primary or return actions in menus, hover or icon-only buttons.
 - **Don't** use color as the only signal. Done steps are struck through and checked, not just grayed out.
-- **Don't** add shadows beyond the dialog and side panel. **Don't** add an accent color, celebrations, streaks or countdown pressure.
+- **Don't** add shadows beyond the dialog and side panel. **Don't** use blue pencil for anything but "look here", and **don't** add a second accent, celebrations, streaks or countdown pressure.
+- **Do** keep the pencil marks decorative and `aria-hidden`: the rail loop, the drawn tick, the margin rule. One stroke weight. The tick draws once on arrival and is simply there under reduced motion. No characters, no clip art.
 - **Don't** put `text/tertiary` body text on `surface/subtle` (4.35:1).
-- **Do** keep Mark complete within 700px of the top at 1280×800, and keep layouts free of horizontal scroll down to 375px.
+- **Do** keep Mark step done within 700px of the top at 1280×800, and keep layouts free of horizontal scroll down to 375px.
 - **Don't** introduce Material 3 styling or a broad aesthetic redesign.

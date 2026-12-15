@@ -11,7 +11,7 @@ afterEach(() => vi.useRealTimers());
 describe("Timer", () => {
   it("starts off, with the step estimate in the action", () => {
     render(<Timer minutes={25} />);
-    expect(screen.getByText("Optional · off")).toBeInTheDocument();
+    expect(screen.getByText("Off")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Start a 25 min timer" })).toBeInTheDocument();
   });
 
@@ -29,7 +29,7 @@ describe("Timer", () => {
     expect(screen.getByText("28:40 left")).toBeInTheDocument();
     click("Pause timer");
     click("Turn off");
-    expect(screen.getByText("Optional · off")).toBeInTheDocument();
+    expect(screen.getByText("Off")).toBeInTheDocument();
   });
 
   it("keeps counting while hidden, reaches Ended and announces only that", () => {
@@ -43,6 +43,6 @@ describe("Timer", () => {
     expect(screen.getByText("1 minute is up", { selector: "span" })).toBeInTheDocument();
     expect(liveRegion.textContent).toBe("1 minute is up");
     click("Dismiss");
-    expect(screen.getByText("Optional · off")).toBeInTheDocument();
+    expect(screen.getByText("Off")).toBeInTheDocument();
   });
 });

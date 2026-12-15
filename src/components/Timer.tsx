@@ -71,11 +71,11 @@ export function Timer({ minutes }: { minutes: number }) {
     );
   } else if (state.mode === "ended") {
     line1 = upText;
-    line2 = "Your step is still in progress. Keep going, or pause for later.";
+    line2 = "Your step is still in progress. Keep going, or pause here.";
     actions = <TimerAction onClick={() => act(() => timerOff)}>Dismiss</TimerAction>;
   } else {
     line1 = "Timer";
-    line2 = "Optional · off";
+    line2 = "Off";
     muted = true;
     actions = (
       <TimerAction onClick={() => act((_, time) => startTimer(minutes, time))}>

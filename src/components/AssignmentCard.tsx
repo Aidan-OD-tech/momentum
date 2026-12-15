@@ -22,7 +22,7 @@ export function AssignmentCard({ assignment, progressLabel, deadlinePassed = fal
     <section aria-labelledby={titleId} className="flex flex-col gap-6 rounded-lg border border-border-default p-6 sm:p-8">
       <div className="flex flex-col gap-1">
         <p className="text-caption text-text-tertiary">{assignmentMeta(assignment, deadlinePassed)}</p>
-        <h3 id={titleId} className="text-heading-l text-text-primary">
+        <h3 id={titleId} className="font-serif text-heading-l text-text-primary">
           {assignment.title}
         </h3>
       </div>

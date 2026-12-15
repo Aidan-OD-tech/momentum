@@ -40,9 +40,11 @@ export function StepScreen({ n }: { n: number }) {
   }
 
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <TopBar mode="session" context={assignmentContext(assignment)} saveStatus={saveStatus} />
-      <div className="flex flex-col items-start gap-8 px-4 pt-step-top pb-16 wide:flex-row wide:justify-center wide:gap-16 wide:px-8">
+      {/* From 960 px the step column has a red margin rule down its left edge, from the top bar to the
+          bottom of the window (Margin notes), so the row stretches and the padding moves onto its children. */}
+      <div className="flex flex-1 flex-col items-start gap-8 px-4 pt-step-top pb-16 wide:flex-row wide:items-stretch wide:justify-center wide:gap-0 wide:px-8 wide:py-0">
         <StepRail assignment={assignment} currentNumber={n} />
         <WorkingStep
           step={step}
@@ -58,6 +60,6 @@ export function StepScreen({ n }: { n: number }) {
           onReopen={assignment.status === "active" ? () => act({ type: "reopenStep", n }) : undefined}
         />
       </div>
-    </>
+    </div>
   );
 }

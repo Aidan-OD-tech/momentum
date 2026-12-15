@@ -45,14 +45,14 @@ describe("plan review", () => {
     renderReview();
     expect(screen.getByText("PSYC 3024 · Due Fri, Dec 4, 5:00 PM")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Urban green spaces essay" })).toBeInTheDocument();
-    expect(screen.getByText("6 steps · about 3 h 20 min in total. Times are approximate.")).toBeInTheDocument();
+    expect(screen.getByText("6 steps · about 3 h 20 min")).toBeInTheDocument();
     expect(screen.getByText("Due Fri, Dec 4, 5:00 PM")).toBeInTheDocument();
   });
 
   it("the start bar says how long step 1 is, from the plan (H-04, H-07)", () => {
     renderReview();
     const first = stored().steps[0].estimateMin;
-    expect(screen.getByText(`Step 1 is about ${first} min. You’ll see one step at a time while you work.`)).toBeInTheDocument();
+    expect(screen.getByText(`Step 1 is about ${first} min. The rest can wait.`)).toBeInTheDocument();
   });
 
   it("editing a step changes only that step and updates the total; Start step 1 waits for the edit", () => {
@@ -78,7 +78,7 @@ describe("plan review", () => {
     expect(after[2]).toMatchObject({ title: "Draft a thesis", estimateMin: 35 });
     expect(after[2].whatToDo[0]).toBe("Write one sentence");
     expect(after.filter((_: unknown, i: number) => i !== 2)).toEqual(before.filter((_: unknown, i: number) => i !== 2));
-    expect(screen.getByText("6 steps · about 3 h 25 min in total. Times are approximate.")).toBeInTheDocument();
+    expect(screen.getByText("6 steps · about 3 h 25 min")).toBeInTheDocument();
     expect(button("Edit step 3")).toHaveFocus();
     expect(start()).not.toHaveAttribute("aria-disabled", "true");
   });
@@ -139,7 +139,7 @@ describe("plan review", () => {
     fireEvent.change(screen.getByLabelText("Done when"), { target: { value: "Someone has read it." } });
     fireEvent.click(button("Done editing"));
     expect(stored().steps).toHaveLength(7);
-    expect(screen.getByText("7 steps · about 3 h 35 min in total. Times are approximate.")).toBeInTheDocument();
+    expect(screen.getByText("7 steps · about 3 h 35 min")).toBeInTheDocument();
   });
 
   it("Delete step removes the step; it is hidden when only one step is left", () => {

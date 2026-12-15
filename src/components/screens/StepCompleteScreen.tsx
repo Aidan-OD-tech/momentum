@@ -2,7 +2,7 @@
 
 import { notFound, useRouter } from "next/navigation";
 import { useState } from "react";
-import { CheckCircle } from "@/components/CheckCircle";
+import { PencilTick } from "@/components/PencilMarks";
 import { Progress } from "@/components/Progress";
 import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
@@ -49,10 +49,10 @@ export function StepCompleteScreen({ n }: { n: number }) {
       <TopBar mode="session" context={assignmentContext(assignment)} saveStatus={saveStatus} />
       <main className="flex-1 bg-surface-subtle px-4 py-12">
         <div className="mx-auto flex w-full max-w-complete-card flex-col gap-6 rounded-lg border border-border-default bg-surface-page p-8">
-          <CheckCircle />
+          <PencilTick />
           <div className="flex flex-col gap-2">
-            <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
-              Step {n} done.
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
+              Step {n}, done.
             </h1>
             {step.completedSummary && <p className="text-body-l text-text-secondary">{step.completedSummary}</p>}
           </div>
@@ -62,7 +62,7 @@ export function StepCompleteScreen({ n }: { n: number }) {
             <p className="text-label text-text-secondary">
               Next up · Step {nextN} · about {formatMinutes(next.estimateMin)} for the full step
             </p>
-            <h2 className="text-heading-m text-text-primary">{next.title}</h2>
+            <h2 className="font-serif text-heading-m text-text-primary">{next.title}</h2>
             <p className="text-body text-text-secondary">{doneWhenSentence(next.doneWhen)}</p>
           </div>
 

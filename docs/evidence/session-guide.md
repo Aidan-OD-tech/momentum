@@ -49,7 +49,7 @@ Read each task as written, then stay quiet. If they're stuck for about 60 second
   - they pause with a note that would actually help them;
   - after reopening, on the list of assignments, they find and resume the same step, without help.
 - **Note:**
-  - whether they found Pause for later;
+  - whether they found Pause here (was "Pause for later" before the Margin notes makeover);
   - what they wrote, paraphrased, not quoted unless they agree;
   - whether they noticed "Progress saved" or the save status;
   - whether they used the Up next card or looked elsewhere on the list;

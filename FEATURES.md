@@ -70,7 +70,7 @@ Marketing rows are written for the portfolio case study; Momentum has no product
 | Scale | major |
 | Status | built |
 | One-liner | One step in focus: what to do and when it’s done. |
-| Short | Shows the current step's title, intro, what to do, "Done when", an approximate estimate and the relevant brief requirements, with a rail of all steps alongside. Mark complete stays within 700px of the top at 1280×800. |
+| Short | Shows the current step's title, intro, what to do, "Done when", an approximate estimate and the relevant brief requirements, with a rail of all steps alongside. Mark step done stays within 700px of the top at 1280×800. |
 | Marketing | Just the step in front of you: what to do, and how you’ll know it’s done. |
 | Technical | Route `/step/n`; malformed numbers return 404 from the server, while a number past the end of the stored plan shows Not found on the client with HTTP 200 (known limit). The rail stacks above the column below 960px. It lists done steps, the step on screen and the step in progress; a done step offers "Back to step N" (or "Back to home") (M6). The wordmark links home. The "From your brief" line is collapsible. Focus moves to the h1 on route change. |
 
@@ -81,7 +81,7 @@ Marketing rows are written for the portfolio case study; Momentum has no product
 | Scale | major |
 | Status | built |
 | One-liner | Leave yourself a note; it greets you when you return. |
-| Short | "Pause for later" opens a dialog for an optional note. Finish for now saves it to that step. Home and the step then show it as "Where you left off". Notes can be hidden per step without being deleted. |
+| Short | "Pause here" opens a dialog for an optional note. Finish for now saves it to that step. Home and the step then show it as "You stopped here" (on the step) and "Your note" (home). Notes can be hidden per step without being deleted. |
 | Marketing | Stop whenever you need to. Leave a line for future you, and pick up exactly where you left off. |
 | Technical | `note`, `noteSavedAt`, `noteHidden` and `pauseDraft` per step. The draft survives close and reload separately from the saved note; Finish for now clears it. "Progress saved" shows only after a confirmed write. Return note has Shown, Hidden and Static variants. |
 
@@ -92,7 +92,7 @@ Marketing rows are written for the portfolio case study; Momentum has no product
 | Scale | supporting |
 | Status | built |
 | One-liner | Mark a step done, see what’s next, undo if needed. |
-| Short | Mark complete leads to a "Step N done." screen with progress, the next step and an Undo. Undo restores the step's previous state, including its note. |
+| Short | Mark step done leads to a "Step N, done." screen with progress, the next step and an Undo. Undo restores the step's previous state, including its note. |
 | Marketing | Finish a step and see what’s next. Undo if you clicked too soon. |
 | Technical | Route `/step/n/done`. `lastUndo` stores the previous step fields; one level of undo. Undo is described by the visible line "Step N is marked done." (M6). Progress counts come from the plan. Since 2026-12-15 a done step opened from the rail also has "Mark as not done" (`reopenStep`), which works after another step was started. |
 

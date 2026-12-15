@@ -1,8 +1,8 @@
 import { withFullStop } from "@/lib/format";
 import type { Requirement } from "@/lib/types";
 
-// The submission requirements as a reminder, never a checkbox, with the plain statement that
-// Momentum doesn't submit anything (handoff decision 2).
+// The submission requirements as a reminder, never a checkbox, with the plain statement that the
+// student submits it themselves: nothing is submitted for them (handoff decision 2).
 export function SubmissionReminder({ requirements }: { requirements: Requirement[] }) {
   const reminders = requirements.filter((requirement) => requirement.kind === "submission");
   return (
@@ -12,7 +12,7 @@ export function SubmissionReminder({ requirements }: { requirements: Requirement
           {withFullStop(requirement.label)}
         </p>
       ))}
-      <p className="text-body text-text-secondary">Momentum doesn’t submit anything for you.</p>
+      <p className="text-body text-text-secondary">You submit it yourself, wherever your course says.</p>
     </div>
   );
 }

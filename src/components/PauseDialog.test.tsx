@@ -6,7 +6,7 @@ function setup(initialText = "", savedNote = "") {
   const onDraftChange = vi.fn();
   const onFinish = vi.fn();
   render(<PauseDialog stepNumber={3} initialText={initialText} savedNote={savedNote} onDraftChange={onDraftChange} onFinish={onFinish} />);
-  fireEvent.click(screen.getByRole("button", { name: "Pause for later" }));
+  fireEvent.click(screen.getByRole("button", { name: "Pause here" }));
   return { onDraftChange, onFinish };
 }
 
