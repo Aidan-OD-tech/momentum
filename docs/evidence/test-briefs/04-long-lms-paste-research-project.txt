@@ -1,0 +1,115 @@
+Skip to main content
+Dashboard  Courses  Calendar  Inbox  History  Help
+PSYC 340 - Research Methods in Psychology (Spring 2027) > Assignments > Final Research Proposal
+Home
+Announcements
+Syllabus
+Modules
+Assignments
+Discussions
+Grades
+People
+Zoom
+Library Guides
+
+Final Research Proposal
+Due Apr 30 by 11:59pm  Points 150  Submitting a file upload  File Types pdf and docx  Available Jan 19 at 12am - May 3 at 11:59pm
+
+Final Research Proposal (Group of 3–4)
+
+Overview
+Over the course of the semester you and your group will design (but NOT run) an original psychology study. The final product is a full research proposal written in APA 7th edition format, similar to the introduction and method sections of a journal article, plus a planned analysis section and a set of appendices containing your materials. This assignment is scaffolded: there are four milestones before the final proposal is due, and each milestone is graded separately (see "Milestones" below). The final proposal is worth 150 points, and the milestones together are worth an additional 100 points, so this project is 25% of your overall course grade.
+
+The goal of this assignment is for you to practice the full process of moving from a broad question to a specific, testable hypothesis, choosing an appropriate design, operationalizing your variables, thinking carefully about ethics, and planning how you would analyze the data you would collect. You are not expected to collect any data. Please do NOT recruit participants or send out surveys for this project — doing so without IRB approval is a violation of university policy.
+
+Learning Outcomes
+By completing this assignment you will be able to:
+1. Locate, read, and synthesize peer-reviewed empirical literature on a topic in psychology.
+2. Formulate a testable hypothesis grounded in prior research.
+3. Select and justify a research design (experimental, quasi-experimental, correlational, or mixed) appropriate to the hypothesis.
+4. Operationalize independent and dependent variables and identify potential confounds.
+5. Identify ethical issues and describe how they would be addressed in an IRB application.
+6. Propose an appropriate statistical analysis and explain what results would support or fail to support the hypothesis.
+7. Write clearly and concisely in APA style.
+
+Milestones
+Milestone 1 – Group Contract and Topic (10 points). Due Friday Feb 5 by 11:59pm. One person submits for the group. Include: group member names, a short description of your topic area (1 paragraph), how your group will communicate, how you will divide work, and what you will do if a member is not contributing. All members must sign (typed name is fine).
+
+Milestone 2 – Annotated Bibliography (30 points). Due Friday Feb 26 by 11:59pm. Each group member individually finds and annotates at least 3 peer-reviewed empirical articles (so a group of 3 has at least 9 total, a group of 4 has at least 12). Each annotation is 150–200 words: summarize the study's question, method, sample, and main findings, then 1–2 sentences on how it relates to your proposal. Submit as ONE combined document, with each annotation labeled with the author of the annotation. Each member is graded on their own annotations.
+
+Milestone 3 – Introduction Draft and Hypothesis (30 points). Due Friday Mar 26 by 11:59pm. A full draft of your introduction (roughly 1,500–2,000 words) ending with a clearly stated hypothesis or hypotheses. Your instructor will return written feedback within 10 days.
+
+Milestone 4 – Peer Review (30 points). Due Friday Apr 16 by 11:59pm. Your group will be assigned another group's Method draft to review. Use the peer review form in Modules > Week 12. Each member completes the form individually. Note: this means your group must have a Method draft ready to exchange by Monday Apr 12 at 9am so the other group can review it. Upload the draft to the Peer Review Exchange discussion board.
+
+Final Proposal (150 points). Due Friday Apr 30 by 11:59pm. One person submits for the group.
+
+What to include in the Final Proposal
+Your final proposal should be 3,500–5,000 words not counting the title page, abstract, references, tables, or appendices. It must include the following sections, in this order:
+
+Title page (APA 7 student format: title, all group member names, course number and name, instructor name, due date).
+
+Abstract (150–250 words). Briefly describe your research question, hypothesis, proposed participants, design, and planned analysis. Because you are not running the study, do not report results — describe what you expect to find.
+
+Introduction. Introduce the topic, review the relevant literature (you should cite at least 12 peer-reviewed sources in the final proposal, at least 8 of which must be empirical studies published in the last 15 years), identify a gap or unresolved question, and explain how your study addresses it. End with your hypothesis or hypotheses. Revise this section based on the feedback you received on Milestone 3 — the grader will check whether you responded to feedback.
+
+Method.
+  Participants: who would you recruit, how many, and how would you recruit them? Justify your sample size (a power analysis using G*Power is strongly encouraged; include a screenshot in the appendix if you do one). Describe inclusion and exclusion criteria.
+  Materials: describe every measure, scale, or stimulus you would use. For published scales, give the citation and report reliability from prior studies. For materials you create, describe them in enough detail that someone could reproduce them and include them in an appendix.
+  Design: name the design, identify all IVs (with levels) and DVs, and state whether the design is between-subjects, within-subjects, or mixed.
+  Procedure: walk through exactly what a participant would experience from arrival to debriefing, step by step.
+  Ethical Considerations: identify risks to participants and how you would minimize them. Address informed consent, deception (if any) and debriefing, confidentiality, and any vulnerable populations. Include your draft consent form as an appendix.
+
+Planned Analysis. Describe the statistical test(s) you would use to test each hypothesis and why those tests are appropriate. Describe what pattern of results would support your hypothesis and what pattern would not. You do not need to run any analysis, but you should name the test (e.g., independent-samples t-test, 2x2 between-subjects ANOVA, multiple regression) and identify the variables involved.
+
+Limitations and Future Directions (roughly 300–500 words). What are the main limitations of your design? What would a follow-up study look like?
+
+References. APA 7th edition, alphabetical, hanging indent.
+
+Appendices. Appendix A: Consent form. Appendix B: All study materials (questionnaires, stimuli, scripts). Appendix C: Debriefing statement. Appendix D (optional): Power analysis screenshot. Appendix E: Individual contribution statement — each member writes 100–150 words describing what they personally contributed to the project.
+
+Formatting
+- APA 7th edition student paper format throughout.
+- 12-pt Times New Roman or 11-pt Calibri, double-spaced, 1-inch margins.
+- Page numbers top right.
+- Headings must follow APA heading levels.
+- Submit as a single PDF or DOCX. Name the file GroupNumber_FinalProposal (e.g., Group07_FinalProposal.pdf).
+
+Group Work and Peer Evaluation
+At the end of the semester each student will complete a confidential peer evaluation of their group members (link will be posted in Week 15). Individual grades on the final proposal may be adjusted up or down by up to 15% based on peer evaluations and the individual contribution statements. If your group is experiencing problems, please contact the instructor early — do not wait until the week the proposal is due.
+
+Rubric (Final Proposal – 150 points)
+Criteria | Ratings | Pts
+Title page, abstract, and APA formatting | Full marks: all elements present, abstract within word count, APA formatting consistent throughout. Partial: minor formatting errors or abstract slightly over or under. Minimal: several elements missing. | 15 pts
+Introduction and literature review | Full marks: well-organized synthesis (not a list of summaries) of at least 12 sources, clear gap, hypothesis follows logically. Revised in response to Milestone 3 feedback. Partial: some synthesis, gap unclear, or feedback partly addressed. Minimal: summaries only, fewer than 12 sources. | 35 pts
+Method – participants, materials, design | Full marks: sample justified, all measures described and cited with reliability, design correctly named with IVs/DVs identified. Partial: one element weak or missing. Minimal: several elements missing or design misidentified. | 30 pts
+Method – procedure and ethics | Full marks: procedure replicable, ethics thoroughly addressed with consent and debriefing materials included. Partial: procedure vague in places or ethics superficial. Minimal: missing key ethical considerations. | 25 pts
+Planned analysis | Full marks: appropriate test(s) named for each hypothesis, expected results described clearly. Partial: test named but poorly justified. Minimal: inappropriate test or missing. | 20 pts
+Limitations and future directions | Full marks: thoughtful and specific. Partial: generic. Minimal: missing. | 10 pts
+Writing quality and references | Full marks: clear, concise, few errors, references complete and correctly formatted. Partial: some errors. Minimal: many errors that interfere with reading. | 15 pts
+Total Points: 150
+
+Academic Integrity
+All work submitted must be your group's own. Paraphrasing must be accompanied by a citation; direct quotations should be used sparingly in psychology writing and must include page numbers. Use of generative AI tools to write any portion of the proposal is not permitted in this course unless explicitly stated by the instructor for a specific task; you may use such tools to check grammar or brainstorm search terms, but you must disclose this use in your individual contribution statement. Suspected violations will be referred to the Office of Student Conduct.
+
+Accessibility
+If you have an accommodation letter from the Student Disability Access Center, please share it with the instructor as early as possible so that we can discuss how accommodations apply to group work and deadlines.
+
+Late Policy
+Milestones submitted late lose 10% per day and are not accepted more than 3 days late. The Final Proposal loses 10% per day and is not accepted after Monday May 3 at 11:59pm, because grades are due shortly afterward. Extensions are granted only for documented emergencies and must be requested before the deadline when possible.
+
+Frequently Asked Questions
+Q: Can we pick a topic outside the textbook chapters? A: Yes, as long as it is a psychology question that could be tested ethically with human participants. Animal studies are not allowed for this assignment.
+Q: Can we change groups after Milestone 1? A: Only in exceptional circumstances and with instructor approval.
+Q: Does the word count include the in-text citations? A: Yes, in-text citations count toward the word count. Tables, figures, references and appendices do not.
+Q: Do we have to use G*Power? A: It is strongly encouraged but not required. If you don't, you must still justify your sample size with reference to prior studies.
+Q: Is the Method written in future tense? A: Yes. Because you have not run the study, write the Method in future tense ("Participants will complete...").
+
+Submission
+Choose a submission type
+File Upload    More
+Upload a file, or choose a file you've already uploaded.
+Add Another File
+Comments...
+Cancel   Submit Assignment
+
+Previous  Next
