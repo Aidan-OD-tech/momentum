@@ -15,6 +15,22 @@ Momentum is Aidan's individual UX & Front-End Engineering course project: a Next
 
 Also see [AGENTS.md](AGENTS.md): this Next.js version differs from older ones, so check `node_modules/next/dist/docs/` before relying on memory.
 
+## Skills
+
+Emil Kowalski's design-engineering skills (https://github.com/emilkowalski/skills, MIT, copied from commit 8660ace) are in `.claude/skills/`. If one is missing, tell Aidan rather than skipping it.
+
+- `emil-design-eng`: interaction polish and finishing details on any UI change.
+- `prototype`: try several versions of a screen behind a picker before building one. Keep prototypes in a dev-only route that production code never imports, and remove them once Aidan picks.
+- `break-ui`: stress-test a screen with worst-case data (long briefs, many steps, long requirement labels). The data toggle is dev-only.
+- `find-animation-opportunities`: propose motion (read-only). Momentum is unhurried, so most proposals should be rejected.
+- `animate`: whenever you add or change motion. `choreograph`: when several elements move together.
+- `review-animations`: run it on each screen with motion before calling that screen done.
+- `apple-design`: for spring, sheet and gesture-like interactions, and visual hierarchy.
+- `mobile-native`: for the phone pass (100vh, input zoom, tap highlights, safe areas).
+- `learn-taste`: at the end of a session in which Aidan corrected the design, turn his corrections into rules in DESIGN.md. Never add a rule he didn't express.
+
+The skills' own advice never overrides the rules above: tokens only, no arbitrary Tailwind values, WCAG 2.2 AA, and `prefers-reduced-motion` respected. Not installed (no fit yet): animate-expo, gestures, ask-sonner, animation-performance.
+
 ## Sources
 
 - Order of authority: Aidan's latest decisions > the course brief (not in this repo) > the implementation handoff > Figma "Revision 3" > Figma "Revision 2".

@@ -495,3 +495,7 @@ Aidan approved working on both; the details are Claude Code's choices, for Aidan
 - **H-04: three prompt lines.** Estimates are focused work for a student who has followed the course, with no padding. The first step is real work of about 10 to 20 minutes. No step runs past about 90 minutes; longer work is split at a natural break, except a session with a set length (a lab, a studio class).
 - **Why not simply ask for lower totals:** nobody has timed real work against a plan, so a lower total wouldn't be more honest. A small first step and steps that fit one sitting serve "start" and "no pressure" without claiming the work is shorter. The totals did come out lower in the runs ([evidence/generation-checks.md](evidence/generation-checks.md), last section).
 - **Trade-off:** more steps for long assignments (the essay went from 6 or 7 to 8). The 12-step limit is unchanged.
+
+### Design skills for the makeover (2026-12-15)
+
+Aidan approved adding Emil Kowalski's skills before Momentum's visual makeover. Ten are in `.claude/skills/` (listed in [CLAUDE.md](../CLAUDE.md)); the pick is Claude Code's, for Aidan to change. Left out because they don't fit yet: animate-expo (React Native), gestures, ask-sonner (Momentum has no toasts) and animation-performance. The skills' advice never overrides DESIGN.md or the design-rules test.
