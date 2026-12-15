@@ -53,6 +53,12 @@ export function currentAssignments(assignments: Assignment[]): Assignment[] {
   return assignments.filter((assignment) => assignment.status !== "completed").sort(compareCurrent);
 }
 
+// The assignment for the Up next card, from the list in home-list order: the first one the student has
+// started, so a new plan never pushes paused work off the card. With nothing started, the first one.
+export function upNextAssignment(current: Assignment[]): Assignment | undefined {
+  return current.find((assignment) => assignment.status === "active") ?? current[0];
+}
+
 // Status "completed", newest completedAt first.
 export function finishedAssignments(assignments: Assignment[]): Assignment[] {
   const completedTime = (assignment: Assignment) => (assignment.completedAt ? Date.parse(assignment.completedAt) : 0);

@@ -27,6 +27,8 @@ export const ModelPlanSchema = z.object({
   summary: z.string(),
   // "YYYY-MM-DDTHH:mm", or "YYYY-MM-DD" when the brief gives a date but no time.
   deadline: z.string().nullable(),
+  // How the deadline was read when the brief's date was relative, ambiguous or one of several; else null.
+  deadlineNote: z.string().nullable(),
   requirements: z.array(
     z.object({
       label: z.string(),
@@ -116,11 +118,14 @@ export function toPlanDraft(model: ModelPlan): PlanDraft | null {
   const title = model.title.trim();
   if (title === "") return null;
 
+  const deadline = cleanDeadline(model.deadline);
   return {
     title,
     course: model.course?.trim() || undefined,
     summary: model.summary.trim(),
-    deadline: cleanDeadline(model.deadline),
+    deadline,
+    // A note only makes sense beside the deadline it explains.
+    deadlineNote: (deadline && model.deadlineNote?.trim()) || undefined,
     requirements,
     steps,
   };

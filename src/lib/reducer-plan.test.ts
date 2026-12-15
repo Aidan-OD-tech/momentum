@@ -216,3 +216,14 @@ describe("plans that don't have six steps", () => {
     expect(active(data).steps[0].status).toBe("done");
   });
 });
+
+describe("deadline note", () => {
+  const plan = { ...createSamplePlan(), deadlineNote: "Read “next Friday” as Fri, Dec 4." };
+  const create = (deadlineOverride: string) =>
+    reducer(EMPTY, { type: "createPlan", id: "p1", plan, brief: "b", deadlineOverride, at: "2026-11-17T09:00:00.000Z" }).assignments[0];
+
+  it("is kept with the brief's deadline and dropped when the student's own deadline replaces it", () => {
+    expect(create("").deadlineNote).toBe(plan.deadlineNote);
+    expect(create("2026-12-10T09:30").deadlineNote).toBeUndefined();
+  });
+});

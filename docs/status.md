@@ -19,7 +19,7 @@ Current state of the build (last updated 2026-12-15). The course is over; Moment
 
 - **Brief to plan.** Paste a brief (or up to 8 at once), get one plan per brief from the model, one request at a time, then review and edit each plan before starting.
 - **Working through a plan.** One step at a time, with pause and a return note, optional timer, side panels for the full plan and the brief, undo of the last step, and a final check.
-- **Home list.** Every assignment, soonest deadline first, with an approximate time left; "Up next" is the top of that order. Finished assignments stay in a collapsed list.
+- **Home list.** Every assignment, soonest deadline first, with an approximate time left; "Up next" is the first started assignment in that order (the top one if none is started); plans not started are grouped as "Ready to review". Finished assignments stay in a collapsed list.
 - **Storage.** Everything stays in this browser (`momentum:v1`); nothing is stored on a server. Open tabs stay in step with each other.
 - **Server.** `/api/plan` (rate limited: 12 per IP per 10 minutes, 100 per hour overall) and `/api/event` (one tracked event, `first_step_started`).
 
@@ -47,6 +47,7 @@ At the end of M7 (2026-11-19, Node 24.21.0):
 ## After M7
 
 - **Quick fixes (2026-12-15, on a branch, not merged yet):** H-10, H-11, H-12 and H-14 from the heuristic evaluation ([decisions.md](decisions.md), "Quick fixes"). Verified: `npm test` 374 passed; lint, `tsc` and build clean; one scripted Chromium pass at 1280×800 on a production build with a stubbed `/api/plan`. Not checked: axe, 600 px, Safari, Firefox, a screen reader.
+- **Fixes from a test run of five briefs (2026-12-15, on a branch, not merged yet):** started work stays in Up next, plan review shows requirements in full, and an interpreted deadline says so ([decisions.md](decisions.md), "Fixes from a run of five test briefs"). Verified: `npm test` 378 passed; lint, `tsc` and build clean; screenshots of the list and plan review at 1280 and 600 px on a production build with seeded data. Also run once on the branch's preview deploy with the real model, on four of the test briefs: short labels carried their values ("2+ secondary sources", "24x36 or 2×18x24"), and `deadlineNote` appeared for "next Friday" and for the two lab-section dates and was null for a clear date. Not checked: a date readable two ways as the final deadline, the long Canvas brief, axe, Safari, Firefox, a screen reader.
 
 ## Open work (M8)
 

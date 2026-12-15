@@ -22,7 +22,7 @@ Momentum does that first piece of work for them: it reads the brief once, turns 
 4. **Pause and come back.** Pausing asks for an optional note ("where I stopped"). On return, the home list puts that assignment's step and note first.
 5. **Finish.** After the last step, a final check lists the brief's requirements to confirm by hand. Momentum doesn't submit or verify anything; the student submits through their course's own system.
 
-With several assignments, the home page is a list ordered by soonest deadline, showing an approximate time left for each. The top one is shown as "Up next".
+With several assignments, the home page is a list ordered by soonest deadline, showing an approximate time left for each. The first one you have started is shown as "Up next"; new plans wait under "Ready to review".
 
 ## Technical stack
 
