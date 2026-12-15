@@ -72,7 +72,7 @@ export function BuildQueueScreen({ onEditBriefs }: { onEditBriefs: () => void })
       <TopBar mode="home" saveStatus={saveStatus} />
       <main className="mx-auto flex w-full max-w-building flex-col gap-8 px-4 pt-16 pb-16">
         <div className="flex flex-col gap-2">
-          <h1 ref={headingRef} tabIndex={-1} className="text-heading-l text-text-primary focus-visible:shadow-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-serif text-heading-l text-text-primary focus-visible:shadow-none">
             Building your plans
           </h1>
           <p className="text-body text-text-secondary">

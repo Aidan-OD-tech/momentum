@@ -20,7 +20,7 @@ export function AssignmentRow({ assignment, status, deadlinePassed = false, acti
     <li className="flex items-center justify-between gap-4 border-t border-border-default py-4">
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="text-caption text-text-tertiary">{assignmentMeta(assignment, deadlinePassed)}</p>
-        <h3 className="text-heading-m text-text-primary">{assignment.title}</h3>
+        <h3 className="font-serif text-heading-m text-text-primary">{assignment.title}</h3>
         <p className="text-caption text-text-secondary">{status}</p>
       </div>
       <Button variant="secondary" className="shrink-0" aria-label={`${actionLabel} ${assignment.title}`} onClick={onAction}>

@@ -71,7 +71,7 @@ export function UpNextCard({ assignment, deadlinePassed, onGo, onViewPlan }: UpN
     <>
       <div className="flex flex-col gap-3 rounded-md bg-surface-subtle p-6">
         <p className="text-label text-text-secondary">{label}</p>
-        <h4 className="text-heading-m text-text-primary">{step.title}</h4>
+        <h4 className="font-serif text-heading-m text-text-primary">{step.title}</h4>
         {pausedN && step.note && <ReturnNote note={step.note} savedAt={step.noteSavedAt} variant="static" />}
         <p className="text-body text-text-secondary">{doneWhenSentence(step.doneWhen)}</p>
       </div>

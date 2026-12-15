@@ -22,7 +22,7 @@ export function ErrorCard({ heading, body, bullets, primary, secondary }: ErrorC
     <div className="flex w-full max-w-error-card flex-col gap-6 rounded-lg border border-border-default bg-surface-page p-8">
       <AlertIcon className="size-6 text-text-primary" />
       <div className="flex flex-col gap-2">
-        <h1 ref={headingRef} tabIndex={-1} className="text-heading-l text-text-primary focus-visible:shadow-none">
+        <h1 ref={headingRef} tabIndex={-1} className="font-serif text-heading-l text-text-primary focus-visible:shadow-none">
           {heading}
         </h1>
         <p className="text-body-l text-text-secondary">{body}</p>

@@ -34,14 +34,14 @@ export function ReviewScreen() {
           </Link>
           <div className="flex flex-col gap-1">
             <p className="text-caption text-text-tertiary">{assignmentMeta(assignment)}</p>
-            <h1 ref={headingRef} tabIndex={-1} className="text-display text-text-primary focus-visible:shadow-none">
+            <h1 ref={headingRef} tabIndex={-1} className="font-serif text-display text-text-primary focus-visible:shadow-none">
               {assignment.title}
             </h1>
           </div>
         </div>
 
         <section aria-labelledby="review-plan" className="flex flex-col gap-3">
-          <h2 id="review-plan" className="text-heading-m text-text-primary">
+          <h2 id="review-plan" className="font-serif text-heading-m text-text-primary">
             Plan
           </h2>
           <ol className="border-b border-border-default">
@@ -58,7 +58,7 @@ export function ReviewScreen() {
         </section>
 
         <section aria-labelledby="review-checks" className="flex flex-col gap-4">
-          <h2 id="review-checks" className="text-heading-m text-text-primary">
+          <h2 id="review-checks" className="font-serif text-heading-m text-text-primary">
             Final check
           </h2>
           <ul role="list" className="flex flex-col gap-3">
