@@ -232,3 +232,28 @@ https://momentum-git-feat-m4-ai-generation-aidan-o-driscoll.vercel.app, commit `
 **Portfolio brief** (6 steps): all requirements from the local run are present (split slightly differently: Gibbs and APA are listed on their own lines); both dates kept as submission reminders, deadline `2026-12-15T12:00`. The interim step is back: step 5 "Send the draft for feedback" (15 min, "you have handed in the first draft for peer feedback."), then "Revise and check the portfolio", whose first action is "Review the peer feedback and revise where useful." The step isn't titled "Submit…", so it came from the reworded instructions, not from the narrower backstop.
 
 Preview plans took 14.9 and 18.1 s, a little slower than the local 10.0–14.9 s.
+
+## Estimates before and after the prompt change (2026-12-15)
+
+Run by Claude Code with `POST /api/plan` on the real model: the old prompt on production, the new one on the branch's preview deploy. The briefs are the made-up ones in [test-briefs/](test-briefs/). Ten requests on the two servers, plus two more after the set-length line was added. A few runs show a direction, not a measurement: output varies between runs.
+
+| Brief | Prompt | Steps | Total | Step 1 | Longest step |
+| --- | --- | --- | --- | --- | --- |
+| 02 history essay | old | 6 | 11 h 45 min | 90 min | 240 min |
+| | old | 7 | 9 h 45 min | 30 min | 180 min |
+| | new | 8 | 8 h 5 min | 15 min | 80 min |
+| | new | 8 | 8 h 30 min | 15 min | 90 min |
+| | new, with the set-length line | 8 | 8 h 45 min | 15 min | 90 min |
+| 03 chem lab report | old | 8 | 9 h | 30 min | 180 min |
+| | old | 8 | 11 h | 45 min | 180 min |
+| | new | 8 | 7 h 55 min | 15 min | 90 min |
+| | new | 8 | 6 h 40 min | 15 min | 80 min |
+| | new, with the set-length line | 8 | 7 h 15 min | 20 min | 75 min |
+| 01 short reflection | old | 4 | 1 h 45 min | 20 min | 45 min |
+| | new | 4 | 1 h 45 min | 15 min | 45 min |
+
+- **Step 1** was 15 to 20 minutes in every new run (20 to 90 before).
+- **No step ran past 90 minutes** in the new runs (up to 240 before). The essay's draft became two steps.
+- **Totals** for the two longer briefs came out about 1 to 4 hours lower. Nobody has timed real work against these plans, so this doesn't show the new totals are closer to the truth.
+- **Not settled:** the lab brief doesn't give the lab's length, and the new runs gave the lab step 30 to 90 minutes (180 before). The prompt now says a session with a set length keeps its real length, but one run can't show that it holds.
+- Brief 04 (the long Canvas page) and brief 05 were not run.

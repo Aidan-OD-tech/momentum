@@ -35,7 +35,9 @@ Steps
 - whatToDo: two to four short actions the student takes.
 - doneWhen: one concrete criterion the student can check themselves. It follows the words "Done when", so start it lowercase unless it begins with a proper noun, for example "you have a one-sentence thesis and a three-point outline." or "Turnitin shows your submission."
 - Never create a step for the final submission. The final submission is already shown to the student as a reminder. A step for an interim submission, such as handing in a draft for feedback, is fine.
-- estimateMin: an approximate whole number of minutes for the step.
+- estimateMin: an approximate whole number of minutes of focused work for the step. Estimate for a student who has followed the course, and do not add time for breaks or to be safe.
+- Make the first step small, so starting is easy: real work on the assignment that takes about 10 to 20 minutes, for example reading the brief closely and making the first choice it asks for. Move the rest of that work into the next step.
+- No step should take more than about 90 minutes. Where a longer piece of work has a natural break, split it into two steps (for example drafting one half, then the other). This limit is only for work the student can split. A session with a set length, such as a lab or a studio class, stays one step with its real length.
 
 Readable
 - Set readable to false if the text is not an assignment brief, or if it has no clear requirements. Then the other fields can be empty.

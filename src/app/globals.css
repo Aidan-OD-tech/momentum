@@ -169,6 +169,14 @@
     outline-color: transparent;
   }
 
+  /*
+   * Plan review keeps Start step 1 in a bar at the bottom of the window. When focus moves to a control,
+   * the browser scrolls it clear of that bar (button height plus the bar's padding and some air).
+   */
+  html {
+    scroll-padding-bottom: calc(var(--size-button) + 4rem);
+  }
+
   body {
     @apply bg-surface-page font-sans text-body text-text-primary antialiased;
   }
