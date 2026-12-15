@@ -62,6 +62,24 @@ describe("a done step opened from the rail (H-17)", () => {
   });
 });
 
+describe("a done step can be marked not done (H-10)", () => {
+  it("“Mark as not done” puts the step back in progress, even after another step was started", () => {
+    store(2, 3);
+    renderApp(<StepScreen n={1} />);
+    fireEvent.click(screen.getByRole("button", { name: "Mark as not done" }));
+    expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).assignments[0].steps.map((s: { status: string }) => s.status)).toEqual([
+      "inProgress",
+      "done",
+      "inProgress",
+      "upcoming",
+      "upcoming",
+    ]);
+    expect(screen.getByRole("button", { name: "Mark complete" })).toBeInTheDocument();
+    expect(screen.queryByText("You marked this step done.")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+  });
+});
+
 describe("the wordmark", () => {
   it("is a link home named “Momentum, home”", () => {
     render(<TopBar mode="session" context="PSYC 3024" />);

@@ -9,6 +9,7 @@ export type Action =
   | { type: "openStep"; n: number }
   | { type: "completeStep"; n: number }
   | { type: "undo" }
+  | { type: "reopenStep"; n: number }
   | { type: "finishForNow"; n: number; noteText: string; at: string }
   | { type: "setPauseDraft"; n: number; text: string }
   | { type: "setNoteHidden"; n: number; hidden: boolean }
@@ -166,6 +167,16 @@ export function reducer(data: MomentumData, action: Action): MomentumData {
       if (n === 0) return data;
       const restored = { ...assignment.steps[n - 1], ...lastUndo.previous };
       return replaceActive(data, { ...replaceStep(assignment, n, restored), lastUndo: null });
+    }
+
+    case "reopenStep": {
+      // A done step goes back to in progress at any time before the final review (H-10). Its note is kept.
+      // Other steps stay as they are; if two are in progress, home resumes the lowest-numbered one.
+      const step = assignment.steps[action.n - 1];
+      if (assignment.status !== "active" || !step || step.status !== "done") return data;
+      const reopened = replaceStep(assignment, action.n, { ...step, status: "inProgress" });
+      // The one-level Undo for this step has nothing left to undo.
+      return replaceActive(data, { ...reopened, lastUndo: assignment.lastUndo?.stepId === step.id ? null : assignment.lastUndo });
     }
 
     case "finishForNow": {

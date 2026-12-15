@@ -92,7 +92,7 @@ export function PlanReviewScreen() {
   }
 
   function startStep1() {
-    if (editing) return; // aria-disabled: the reason is described on the button.
+    if (editing) return; // aria-disabled: the caption beside the button gives the reason.
     setLeaving(true);
     const at = new Date().toISOString();
     // Worked out before startPlan sets firstStepStartedAt; null if step 1 was started before.
@@ -231,16 +231,13 @@ export function PlanReviewScreen() {
         </section>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-caption text-text-tertiary">You’ll see one step at a time while you work.</p>
-          <Button variant="primary" aria-disabled={Boolean(editing)} aria-describedby={editing ? "start-reason" : undefined} onClick={startStep1}>
+          {/* While an edit card is open, the caption gives the reason Start step 1 is unavailable (H-14). */}
+          <p id="start-caption" className="text-caption text-text-tertiary">
+            {editing ? "Finish editing to start." : "You’ll see one step at a time while you work."}
+          </p>
+          <Button variant="primary" aria-disabled={Boolean(editing)} aria-describedby={editing ? "start-caption" : undefined} onClick={startStep1}>
             Start step 1
           </Button>
-          {editing && (
-            // DEVELOPMENT COPY: no Figma frame gives the reason in words.
-            <p id="start-reason" className="sr-only">
-              Finish editing to start.
-            </p>
-          )}
         </div>
       </main>
     </>

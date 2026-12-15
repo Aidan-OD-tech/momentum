@@ -46,7 +46,14 @@ export function StepEditCard({ number, initial, canDelete, onDone, onCancel, onD
   }
 
   return (
-    <div ref={card} className="flex flex-col gap-6 rounded-lg border border-border-strong p-6">
+    <div
+      ref={card}
+      // Escape does what Cancel does, like the pause dialog and the side panel (H-12).
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onCancel();
+      }}
+      className="flex flex-col gap-6 rounded-lg border border-border-strong p-6"
+    >
       <h3 className="text-label text-text-secondary">Editing step {number}</h3>
 
       <div className="flex flex-col gap-2">

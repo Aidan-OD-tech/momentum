@@ -468,3 +468,13 @@ From [reviews/2026-11-19-compose-responsive-m7.md](reviews/2026-11-19-compose-re
 ## After M7
 
 - **Participant sessions and the VoiceOver pass are dropped for now.** (Aidan, 2026-12-14) Neither has run, so the product is still untested with participants and screen readers. The session guide and the VoiceOver script stay in `evidence/` in case they come back. The real-model weekly check stays open.
+- **The course is over; Momentum is now Aidan's own project.** (Aidan, 2026-12-15) It has been presented, so there are no deadlines and no course framing to settle. Findings marked "Watch in sessions" are now decided by Aidan directly, since the sessions were dropped.
+
+### Quick fixes from the heuristic evaluation (2026-12-15)
+
+Aidan approved the batch; the details below are Claude Code's choices, for Aidan to change.
+- **H-12:** Escape in the step and requirements edit cards does what Cancel does (changes are discarded, focus returns to Edit).
+- **H-14:** while an edit card is open, the caption beside Start step 1 reads "Finish editing to start." in place of "You’ll see one step at a time while you work." The button is described by that caption.
+- **H-11:** when the pause dialog's field is emptied and the step has a saved note, a line says "Finish for now will remove your saved note." with a tertiary "Put it back". This warns before the note goes instead of offering an undo afterwards, because Finish for now leaves the screen.
+- **H-10:** a done step opened from the rail has a tertiary "Mark as not done" beside "Back to step N". It puts that step back in progress (`reopenStep`), keeps its note, and leaves other steps alone, so two steps can be in progress; home resumes the lowest-numbered one, as before. Not offered once the final review is finished. The one-level Undo is unchanged.
+- **Not drawn in Figma.** All four use existing components and tokens.

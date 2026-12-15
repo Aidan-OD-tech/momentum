@@ -23,6 +23,8 @@ type WorkingStepProps = {
   // On a done step: the step in progress to go back to, or null for home.
   backToStep: number | null;
   onBack: () => void;
+  // On a done step: marks it not done, so it can be worked on again. Left out once the final review is finished.
+  onReopen?: () => void;
 };
 
 // The main column of the working-step screen. A done step (opened from the rail or a URL) shows without
@@ -38,6 +40,7 @@ export function WorkingStep({
   onNoteHiddenChange,
   backToStep,
   onBack,
+  onReopen,
 }: WorkingStepProps) {
   const headingRef = useFocusHeading<HTMLHeadingElement>(stepNumber);
   const done = step.status === "done";
@@ -78,9 +81,23 @@ export function WorkingStep({
       {done ? (
         <div className="flex flex-col items-start gap-3">
           <p className="text-body text-text-secondary">You marked this step done.</p>
-          <Button variant="secondary" onClick={onBack}>
-            {backToStep ? `Back to step ${backToStep}` : "Back to home"}
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="secondary" onClick={onBack}>
+              {backToStep ? `Back to step ${backToStep}` : "Back to home"}
+            </Button>
+            {onReopen && (
+              <Button
+                variant="tertiary"
+                onClick={() => {
+                  onReopen();
+                  // The button is about to go, so focus moves to the heading instead of being lost.
+                  headingRef.current?.focus();
+                }}
+              >
+                Mark as not done
+              </Button>
+            )}
+          </div>
         </div>
       ) : (
         <div className="flex flex-wrap gap-3">
@@ -90,6 +107,7 @@ export function WorkingStep({
           <PauseDialog
             stepNumber={stepNumber}
             initialText={step.pauseDraft ?? step.note}
+            savedNote={step.note}
             onDraftChange={onPauseDraftChange}
             onFinish={onFinishForNow}
           />

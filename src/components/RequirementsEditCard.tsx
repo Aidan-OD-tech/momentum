@@ -41,7 +41,14 @@ export function RequirementsEditCard({ requirements, onDone, onCancel, onViewBri
   }
 
   return (
-    <div ref={card} className="flex flex-col gap-4 rounded-lg border border-border-strong p-6">
+    <div
+      ref={card}
+      // Escape does what Cancel does, like the pause dialog and the side panel (H-12).
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onCancel();
+      }}
+      className="flex flex-col gap-4 rounded-lg border border-border-strong p-6"
+    >
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-body-strong text-text-primary">Edit requirements</h2>
         <Button variant="tertiary" onClick={onViewBrief}>
