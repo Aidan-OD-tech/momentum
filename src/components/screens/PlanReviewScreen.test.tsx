@@ -49,6 +49,12 @@ describe("plan review", () => {
     expect(screen.getByText("Due Fri, Dec 4, 5:00 PM")).toBeInTheDocument();
   });
 
+  it("the start bar says how long step 1 is, from the plan (H-04, H-07)", () => {
+    renderReview();
+    const first = stored().steps[0].estimateMin;
+    expect(screen.getByText(`Step 1 is about ${first} min. You’ll see one step at a time while you work.`)).toBeInTheDocument();
+  });
+
   it("editing a step changes only that step and updates the total; Start step 1 waits for the edit", () => {
     renderReview();
     const before = stored().steps;

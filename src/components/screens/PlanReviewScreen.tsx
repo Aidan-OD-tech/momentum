@@ -11,7 +11,7 @@ import { StepEditCard } from "@/components/StepEditCard";
 import { TopBar } from "@/components/TopBar";
 import { Button } from "@/components/ui/button";
 import { firstStepStartedEvent, sendEvent } from "@/lib/first-step-event";
-import { assignmentMeta, formatDeadline, formatTotalMinutes } from "@/lib/format";
+import { assignmentMeta, formatDeadline, formatMinutes, formatTotalMinutes } from "@/lib/format";
 import { useMomentumData } from "@/lib/momentum-store";
 import { applyRequirementRows, NEW_STEP_DRAFT, type RequirementRow, sameRequirements, type StepDraft, stepFromDraft } from "@/lib/plan-edits";
 import { substantiveFirst, totalEstimateMinutes } from "@/lib/step-state";
@@ -235,10 +235,11 @@ export function PlanReviewScreen() {
           </ol>
         </section>
 
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        {/* Stays at the bottom of the window while the plan scrolls, so the one next action is always in view (H-07). */}
+        <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center justify-between gap-4 border-t border-border-default bg-surface-page p-4">
           {/* While an edit card is open, the caption gives the reason Start step 1 is unavailable (H-14). */}
-          <p id="start-caption" className="text-caption text-text-tertiary">
-            {editing ? "Finish editing to start." : "You’ll see one step at a time while you work."}
+          <p id="start-caption" className="text-caption text-text-secondary">
+            {editing ? "Finish editing to start." : `Step 1 is about ${formatMinutes(steps[0].estimateMin)}. You’ll see one step at a time while you work.`}
           </p>
           <Button variant="primary" aria-disabled={Boolean(editing)} aria-describedby={editing ? "start-caption" : undefined} onClick={startStep1}>
             Start step 1
