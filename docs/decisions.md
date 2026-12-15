@@ -486,3 +486,12 @@ Claude ran five made-up briefs on the live site; Aidan approved fixing the first
 - **Plan review shows each requirement in full.** It showed only the short label of format requirements ("Source requirements"), which hid the rule itself. The short label is still used in the collapsed "From your brief" line while working, and the prompt now asks for a short label that carries the number or value ("12+ sources"), never only the topic.
 - **An interpreted deadline says so.** The model returns `deadlineNote` when the date was relative ("next Friday"), readable two ways (01/02/27) or different by section; plan review shows it under the heading with "Check it against your brief." It is dropped when the student's own deadline replaces the brief's. There is no deadline edit on plan review, so the note has no Edit link.
 - **Not drawn in Figma.** All three use existing components and tokens.
+
+### Smaller-feeling plans: H-07 and H-04 (2026-12-15)
+
+Aidan approved working on both; the details are Claude Code's choices, for Aidan to change.
+- **H-07: Start step 1 stays in view.** Its row sticks to the bottom of the window on plan review, with a top border, so there is still one primary button. The page's `scroll-padding-bottom` keeps a focused control clear of the row. Not drawn in Figma.
+- **The row's caption names step 1's time:** "Step 1 is about 15 min. You’ll see one step at a time while you work."
+- **H-04: three prompt lines.** Estimates are focused work for a student who has followed the course, with no padding. The first step is real work of about 10 to 20 minutes. No step runs past about 90 minutes; longer work is split at a natural break, except a session with a set length (a lab, a studio class).
+- **Why not simply ask for lower totals:** nobody has timed real work against a plan, so a lower total wouldn't be more honest. A small first step and steps that fit one sitting serve "start" and "no pressure" without claiming the work is shorter. The totals did come out lower in the runs ([evidence/generation-checks.md](evidence/generation-checks.md), last section).
+- **Trade-off:** more steps for long assignments (the essay went from 6 or 7 to 8). The 12-step limit is unchanged.
